@@ -244,6 +244,34 @@
             h: num(r.hatched), st: num(r.steps_arrived) }; }))])
     ]));
 
+    // 4z. "How did you hear about Wabbi?" (mig 175; answers come from 1.0.14). Test and QA accounts are left out.
+    if (d.heard_about) {
+      var ha = d.heard_about, fr = ha.friend || {};
+      var HA_LABEL = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', x: 'X', friend: 'A friend',
+                       app_store_search: 'App Store search', other: 'Other', skipped: 'Skipped' };
+      var haTotal = ha.total || 0, haMax = Math.max.apply(null, (ha.by_source || []).map(function (x) { return x.all_time; }).concat([1]));
+      function pct(n, of) { return of ? (Math.round(1000 * n / of) / 10) + '%' : '—'; }
+      out.push(card('Heard about Wabbi',
+        haTotal ? 'New accounts only (asked once, in onboarding, from 1.0.14). Skip counts as an answer. First answer ' + day(ha.first_at) + '.'
+                : 'No answers yet — the question ships in app version 1.0.14.',
+        haTotal ? [
+          el('div', { class: 'tiles' }, [tile('Answers', num(haTotal)), tile('Last 30 days', num(ha.total_30d)),
+            tile('Skip rate', ha.skip_rate == null ? '—' : ha.skip_rate + '%'),
+            tile('Skip rate, 30 days', ha.skip_rate_30d == null ? '—' : ha.skip_rate_30d + '%')]),
+          table([{ key: 's', label: 'Answer' }, { key: 'a', label: 'All time' }, { key: 'p', label: 'Share', n: true }, { key: 'm', label: 'Last 30 days', n: true }],
+            (ha.by_source || []).map(function (x) { return { s: HA_LABEL[x.source] || x.source, a: bar(x.all_time, haMax),
+              p: pct(x.all_time, haTotal), m: num(x.last_30d) }; })),
+          table([{ key: 'k', label: '“A friend” vs referrals entered' }, { key: 'v', label: 'People', n: true }], [
+            { k: 'Said “A friend”', v: num(fr.answered_friend) },
+            { k: '… and entered a friend’s username', v: num(fr.friend_and_referral) },
+            { k: '… without a username', v: num(fr.friend_no_referral) },
+            { k: 'Entered a username but picked another answer', v: num(fr.referral_other_answer) }]),
+          el('details', null, [el('summary', { text: 'Latest “Other” answers (admins only)' }),
+            table([{ key: 't', label: 'What they wrote' }, { key: 'w', label: 'When' }],
+              (ha.other_recent || []).map(function (x) { return { t: x.text, w: when(x.at) }; }))])
+        ] : []));
+    }
+
     // 4a. Health-screen funnel (mig 136; filled by 1.0.11+).
     if (d.health_screen_30d) {
       var hf = d.health_screen_30d;
