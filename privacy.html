@@ -79,7 +79,7 @@
   <div class="wrap">
     <header>
       <h1>Wabbi Privacy Policy</h1>
-      <div class="sub">Effective July 2, 2026</div>
+      <div class="sub">Effective December 9, 2026</div>
       <nav>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>
@@ -122,8 +122,12 @@
     </p>
     <ul>
       <li>Step counts and walking / running distance</li>
-      <li>Workouts (running, walking, hiking) — including duration,
-        distance, calories, and route where you've allowed it</li>
+      <li>For each day's steps, the names of the apps and devices that recorded them
+        (for example "iPhone", "COROS PACE 3"), and how many steps Apple Health marks as
+        entered by hand. We use this only to count steps fairly: steps typed in by hand
+        do not count. We never store the personal name you gave a device.</li>
+      <li>Workouts (running, walking, hiking) — including type, time, duration
+        and distance. Wabbi does not store calories, and does not read or store workout routes or locations.</li>
     </ul>
     <p>
       We use this data <strong>solely to power in-app progression</strong>:
@@ -136,10 +140,19 @@
 
     <h3>Usage + diagnostic data</h3>
     <p>
-      We keep a minimal internal log of app-side events (level-ups,
-      unlocks, purchases) so we can support you and improve the game. We
-      do not collect location data outside of the workout routes you
-      explicitly allow via HealthKit.
+      We keep a minimal internal log of app-side events (level-ups, unlocks, purchases) so we can support you and improve the game. From app version 1.0.11 this also includes simple in-app interaction events linked to your account — for example that you opened the app, tapped the invite pumpkin, opened the share sheet, or moved through the Apple Health step during sign-up. They contain no health values, no free text and no contacts, and are used only to improve Wabbi, never for advertising or tracking. We
+      do not collect location data of any kind.
+    </p>
+
+    <h3>How you heard about Wabbi</h3>
+    <p>
+      From app version 1.0.14, we ask new accounts how they heard about Wabbi. We ask once, during sign-up. Answers
+      include things like TikTok, a friend or App Store search. You can skip it. We store your answer, the app build
+      you were on and the time you answered. All of it is linked to your account. If you pick "Other", we also store
+      the note you type, up to 80 characters. Please don't put personal details in it. We use the answers only to see
+      which ways of finding Wabbi work. The Wabbi team sees them as totals and a list of the latest "Other" notes. They
+      are never shown to other players, never used for advertising and never shared with anyone. Your answer is
+      deleted with your account.
     </p>
 
     <h3>Purchase data</h3>
@@ -158,25 +171,16 @@
       Wabbi's backend is hosted on <a href="https://supabase.com/">Supabase</a>
       in the United States. Your account information, wabbi progression,
       inventory, and per-purchase records are stored in Supabase's Postgres
-      database. From Apple Health we store your derived daily step and
-      distance totals and a record of each workout you complete — its type,
-      times, duration, distance, calories, and, when you have allowed route
-      access, the workout's route path and starting coordinates. Workout
-      routes and start coordinates are precise location data; they are kept
-      only on your own activity records, are used solely for in-app
-      progression and your own activity history, and are never shown to other
-      users (see Section 3). We do not stream raw, continuous HealthKit sample
-      data off your device, and we do not collect your location outside of
-      these Apple Health workouts.
+      database. Fitness data from HealthKit stays on your device except
+      for the numeric totals we write into your progression (e.g.
+      "10,000 steps on 2026-07-02"); we send daily step totals (with the app and device names behind them) and a short summary of each walk or run (time, duration, distance, type) — never raw sensor samples and never locations.
     </p>
 
     <h2>3. Social features</h2>
     <p>
       Wabbi has an in-app leaderboard and public profile pages that show
       your username, your public wabbi collection, and aggregate activity
-      stats (miles, weekly totals). Individual workout routes and start
-      coordinates are never shown to other users, even to accounts you
-      follow. You can set your account to private in Settings — private
+      stats (miles, weekly totals). Wabbi does not store workout routes or locations, so none can ever be shown. You can set your account to private in Settings — private
       accounts show only your username and avatar to non-followers.
     </p>
 
@@ -184,8 +188,9 @@
     <p>
       You can permanently delete your account from inside the app at
       Settings → Delete Account. This removes your account, all wabbis,
-      currency balances, inventory, and social connections from our
-      database. Deletion is immediate and cannot be undone.
+      currency balances, inventory and social connections from our
+      database. It also removes your answer to how you heard about Wabbi.
+      Deletion is immediate and cannot be undone.
     </p>
 
     <h2>5. Children</h2>
@@ -210,7 +215,7 @@
     </p>
 
     <footer>
-      © 2026 Wabbi. All rights reserved. Effective July 2, 2026.
+      © 2026 Wabbi. All rights reserved. Effective December 9, 2026.
     </footer>
   </div>
 </body>
