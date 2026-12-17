@@ -23,6 +23,16 @@
   third-party requests of any kind. The page is one file and loads nothing.
   (invite/share.jpg is fetched only by link-preview bots, never by the page.)
 
+  APP STORE CAMPAIGN LINK (founder ADDENDUM-11, 2026-12-17). The "Get Wabbi"
+  button carries Apple's own campaign fields, read only in App Store Connect:
+    pt=128939910 (provider token; the same value as /go.js WABBI_PT — change both)
+    ct=invite                    no valid ?c= (and the no-JavaScript default)
+    ct=club-<code, lowercased>   a valid ?c=, e.g. ct=club-abcd2345 (13 chars;
+                                 Apple's ct limit is 40, case-sensitive)
+  ⚠️ ct NEVER carries a username: ?u= stays on this page only (headline), and
+  the app reads both c and u from the link itself. Without JavaScript the
+  button keeps the static ct=invite href (a static page can't read ?c=).
+
   Palette is the app's, from src/theme/theme.ts.
   ============================================================================
 -->
@@ -130,7 +140,7 @@
     keep it growing. Walk, hatch, feed, repeat.
   </p>
 
-  <a class="cta" href="https://apps.apple.com/app/id6779349680">Get Wabbi — free</a>
+  <a class="cta" id="get" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=invite&amp;mt=8">Get Wabbi — free</a>
 
   <div class="card">
     <h2>Two steps</h2>
@@ -161,6 +171,11 @@
   // from the link itself. Do not "improve" this by fetching the name.
   var club = params.get('c') || '';
   if (/^[0-9A-HJKMNP-TV-Z]{8}$/.test(club.toUpperCase())) {
+    // App Store campaign: ct=club-<code>, lowercased; the regex above guarantees
+    // only [0-9a-z] reach the URL. setAttribute, never innerHTML.
+    document.getElementById('get').setAttribute('href',
+      'https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&ct=club-' +
+      club.toLowerCase() + '&mt=8');
     var h = document.getElementById('headline');
     h.textContent = '';
     h.appendChild(document.createTextNode("You've been invited to a club on Wabbi"));
