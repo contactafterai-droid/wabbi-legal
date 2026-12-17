@@ -67,6 +67,7 @@
   .two { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 760px) { .two { grid-template-columns: 1fr 1fr; } }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+  .flag { color: #b3261e; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -177,6 +178,29 @@
         rep.items.map(function (r) { return { when: day(r.created_at) + ' · ' + when(r.created_at),
           reason: r.reason, target: r.target, reporter: r.reporter }; }))] : [],
       rep.count > 0 ? 'alert' : 'ok'));
+
+    // 1a. The #1 goal: 1,000 real accounts by Jan 31 (mig 177). Shown only when the server sends it.
+    if (d.goal_1000) {
+      var g = d.goal_1000, gap = g.total - g.target_today;
+      var gd = g.daily || [], maxG = Math.max.apply(null, gd.map(function (r) { return r.signups; }).concat([1]));
+      out.push(card(num(g.total) + ' / ' + num(g.goal) + ' real accounts',
+        'Goal: ' + num(g.goal) + ' by Jan 31. Real = app accounts minus test, dev and QA accounts. Days in Chicago time. ' +
+        'Targets (cumulative): Dec 24 217 · Dec 31 297 · Jan 7 517 · Jan 14 717 · Jan 21 867 · Jan 31 1,000. A week is flagged under 70% of its target.', [
+        el('div', { class: 'tiles' }, [
+          tile('New today', num(g.new_today)),
+          tile('Yesterday', num(g.new_yesterday)),
+          tile('7-day average', g.avg_7d + '/day', g.avg_7d < g.need_per_day),
+          tile('Target today', num(g.target_today)),
+          tile(gap >= 0 ? 'Ahead of target by' : 'Behind target by', num(Math.abs(gap)), gap < 0),
+          tile('Needed per day (' + g.days_left + ' days left)', g.need_per_day + '/day', true)]),
+        table([{ key: 'w', label: 'Week' }, { key: 't', label: 'Target (total)', n: true }, { key: 'g', label: 'New / target new', n: true }, { key: 'p', label: 'Of target' }],
+          (g.weeks || []).map(function (w) { return { w: 'Week ending ' + day(w.ends) + (w.done ? '' : ' (so far)'), t: num(w.target),
+            g: num(w.gain) + ' / ' + num(w.target_gain), p: el('span', { class: w.flag ? 'flag' : '', text: Math.round((w.pct || 0) * 100) + '%' + (w.flag ? ' ⚠️ under 70%' : '') }) }; })),
+        el('details', null, [el('summary', { text: 'Real sign-ups by day (last 30)' }),
+          table([{ key: 'd', label: 'Day' }, { key: 's', label: 'Real sign-ups' }],
+            gd.map(function (r) { return { d: day(r.day), s: bar(r.signups, maxG) }; }))])
+      ], gap < 0 ? 'alert' : 'ok'));
+    }
 
     // 1b. Off switches (mig 136) — the ONE control on this page that writes.
     if (d.features) {
