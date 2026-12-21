@@ -420,8 +420,49 @@
         ' · Sandbox (test) purchases not counted: ' + num(m.sandbox_purchases) }),
       rc]));
 
+    // 10. Email sign-ups (mig 190): who ticked "Email me about challenges and news". Its own admin-only call, so the main
+    //     dashboard never carries an email address. Emails appear ONLY in the CSV, never on the page.
+    var optHolder = el('div', null, [el('p', { class: 'muted', text: 'Loading…' })]);
+    out.push(card('Email sign-ups', 'People who ticked “Email me about challenges and news”. Only send them challenges and Wabbi news. Test accounts are left out. ' +
+      'Anyone can untick it in Settings, so download a fresh list before every send.', [optHolder]));
+    loadOptIns(optHolder);
+
     out.push(el('p', { class: 'muted center', text: 'Updated ' + new Date(d.generated_at).toLocaleString('en-US', { timeZone: TZ }) + ' ET' }));
     show(out);
+  }
+
+  // ---- mig 190: opt-in count + CSV ------------------------------------------
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;            // never let a spreadsheet run a cell as a formula
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function loadOptIns(holder) {
+    sb.rpc('admin_marketing_optins').then(function (res) {
+      holder.textContent = '';
+      if (res.error) {
+        var m = res.error.message || '';
+        holder.appendChild(el('p', { class: 'muted', text: m.indexOf('admin_only') >= 0 ? 'This account can’t see the list.'
+          : (m.indexOf('Could not find') >= 0 || m.indexOf('does not exist') >= 0) ? 'Not live yet (needs migration 190).'
+          : 'Couldn’t load the list. Try again in a moment.' }));
+        return;
+      }
+      var d = res.data || {}, rows = d.rows || [];
+      holder.appendChild(el('div', { class: 'tiles' }, [
+        tile('Opted in', num(d.opted_in)), tile('Answered the email question', num(d.answered)),
+        tile('Added an Instagram', num(d.with_instagram))]));
+      var btn = el('button', { class: 'btn', type: 'button', text: 'Download opted-in emails (CSV)' });
+      if (!rows.length) btn.setAttribute('disabled', 'disabled');
+      btn.addEventListener('click', function () {
+        var lines = ['email,username,opted_in_at,source,instagram'].concat(rows.map(function (r) {
+          return [r.email, r.username, r.opted_in_at, r.source, r.instagram].map(csvCell).join(','); }));
+        var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+        var a = el('a', { href: URL.createObjectURL(blob), download: 'wabbi-email-optins-' + new Date().toISOString().slice(0, 10) + '.csv' });
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      });
+      holder.appendChild(btn);
+    });
   }
 
   // ---- flow -----------------------------------------------------------------
