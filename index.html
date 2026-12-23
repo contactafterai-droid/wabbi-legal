@@ -1,18 +1,207 @@
 <!doctype html>
+<!--
+  wabbiapp.com home page. One file plus /home/ (pictures and one font).
+  No tracking, no cookies, nothing loaded from another site.
+  Keep the p:domain_verify line: Pinterest uses it to confirm the domain.
+  The App Store links carry Apple's campaign fields (ct=home, ct=home_qr), like /go.js and /invite/.
+  The clubs section names the January Walk-a-thon only through Jan 17, 2027, the last day to join.
+-->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="p:domain_verify" content="e3fccca3b9dec52c14bd24c034cf121e"/>
-  <meta http-equiv="refresh" content="0; url=./privacy.html">
-  <title>Wabbi — Legal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="e3fccca3b9dec52c14bd24c034cf121e"/>
+<title>Wabbi: The Step Pet</title>
+<meta name="description" content="A free app where you hatch a wabbi and keep it happy by walking.">
+<link rel="canonical" href="https://wabbiapp.com/">
+<link rel="icon" href="/home/icon.png">
+<link rel="apple-touch-icon" href="/home/icon.png">
+<meta name="theme-color" content="#F5CDA3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wabbi">
+<meta property="og:url" content="https://wabbiapp.com/">
+<meta property="og:title" content="Wabbi: The Step Pet">
+<meta property="og:description" content="A free app where you hatch a wabbi and keep it happy by walking.">
+<meta property="og:image" content="https://wabbiapp.com/home/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five wabbis standing under the word wabbi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/home/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Inter; src: url(/home/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #3D2E22; --text: #564A3E; --bg: #FBF2E4; --cream: #FFFBF4; --peach: #F5CDA3; --honey: #F3CF93; --sage: #B7D3A9; --sky: #BCD3EA; --lav: #D3C4EA; --orange: #F0A868; --on-orange: #5F340F; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 18px/1.45 Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; }
+h1, h2 { margin: 0; color: var(--ink); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+
+/* ---- top: the word and the wabbis ---- */
+.stage { position: relative; background: var(--peach); border-radius: 0 0 40px 40px; overflow: hidden; height: clamp(330px, min(56svh, 104vw), 640px); }
+.word { position: absolute; left: 0; right: 0; top: 5%; text-align: center; font-weight: 800; letter-spacing: -.06em; line-height: .95; color: var(--cream); font-size: min(33vw, 34svh, 380px); user-select: none; }
+.cast { position: absolute; left: 50%; bottom: 7%; height: min(57%, 54vw); aspect-ratio: 1.62; transform: translateX(-50%); }
+.w { position: absolute; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.w img { height: 100%; width: auto; position: relative; transform-origin: 50% 100%; }
+.w::before { content: ""; position: absolute; left: 20%; right: 24%; bottom: -3%; height: 8%; border-radius: 50%; background: rgba(61, 46, 34, .17); }
+.w:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+.w1 { left: 50%; height: 100%; transform: translateX(-50%); z-index: 3; }
+.w2 { left: 12%; height: 74%; bottom: 7%; z-index: 2; }
+.w3 { right: 7%; height: 74%; bottom: 7%; z-index: 2; }
+.w4 { left: -10%; height: 68%; bottom: 13%; z-index: 1; }
+.w5 { right: -19%; height: 68%; bottom: 13%; z-index: 1; }
+.w6 { left: -36%; height: 68%; bottom: 8%; z-index: 1; display: none; }
+.w7 { right: -42%; height: 68%; bottom: 8%; z-index: 1; display: none; }
+
+.intro { padding: 28px 24px 0; text-align: center; }
+.intro h1 { font-size: clamp(22px, 7.2vw, 60px); }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 40px; margin-top: 22px; border-radius: 999px; background: var(--orange); color: var(--on-orange); font-size: 20px; font-weight: 700; text-decoration: none; }
+.cta:hover { background: #EA9A54; }
+.cta:active { transform: scale(.98); }
+.note { margin-top: 12px; font-size: 16px; }
+.scan { display: none; }
+
+/* ---- the four pictures ---- */
+.tiles { display: grid; gap: 16px; padding: 56px 16px 0; max-width: 1240px; margin: 0 auto; }
+.tile { position: relative; border-radius: 36px; overflow: hidden; padding: 34px 26px 0; display: flex; flex-direction: column; justify-content: space-between; }
+.tile h2 { font-size: clamp(36px, 9.6vw, 60px); }
+.tile p { margin-top: 12px; color: var(--ink); max-width: 25em; }
+.pic { margin: 26px auto 0; }
+.hatch { background: var(--lav); }
+.hatch .pic { width: 58%; max-width: 270px; margin-bottom: 34px; }
+.walk { background: var(--sage); }
+.walk .pic { width: 66%; max-width: 300px; margin-bottom: 30px; }
+.home { background: var(--sky); }
+.home .pic { position: relative; width: 100%; max-width: 520px; margin-bottom: 26px; }
+.home .pic img:first-child { width: 100%; height: auto; }
+.home .pic .me { position: absolute; width: 21%; height: auto; left: 48%; top: 60%; }
+.clubs { background: var(--honey); }
+.clubs .pic { width: 100%; max-width: 560px; margin-bottom: 30px; }
+.clubs .stand { position: relative; margin-top: 33%; }
+.clubs .pic .pod { width: 100%; height: auto; }
+.clubs .pic .on { position: absolute; width: 25%; height: auto; }
+.hatch .pic img, .walk .pic img { width: 100%; height: auto; }
+
+.end { text-align: center; padding: 72px 24px 0; }
+.end img { width: 170px; height: auto; margin: 0 auto 18px; }
+.end h2 { font-size: clamp(32px, 8.6vw, 52px); }
+footer { padding: 64px 24px 44px; text-align: center; font-size: 16px; }
+footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
+
+@media (min-width: 860px) {
+  .stage { height: clamp(380px, 62svh, 680px); border-radius: 0 0 56px 56px; }
+  .word { font-size: min(27vw, 41svh, 440px); top: 3%; }
+  .w6, .w7 { display: block; }
+  .intro { display: flex; justify-content: center; align-items: center; gap: 72px; padding-top: 34px; text-align: left; }
+  .intro .cta { margin-top: 20px; }
+  .scan { display: block; text-align: center; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .scan img { width: 124px; height: 124px; margin: 0 auto 10px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 24px; padding: 88px 32px 0; }
+  .tile { padding: 48px 48px 0; border-radius: 44px; }
+  .home, .clubs { grid-column: 1 / -1; padding-top: 0; flex-direction: row; align-items: center; gap: 40px; }
+  .home > div:first-child, .clubs > div:first-child { flex: 1; padding-bottom: 0; }
+  .home .pic { flex: 0 0 44%; margin: 40px 0; }
+  .clubs .pic { flex: 0 0 46%; margin: 40px 0; }
+  .end { padding-top: 104px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage .w img { animation: arrive .55s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  .w2 img, .w3 img { animation-delay: .09s !important; }
+  .w4 img, .w5 img { animation-delay: .17s !important; }
+  .w6 img, .w7 img { animation-delay: .25s !important; }
+  .w.hop img { animation: hop .5s ease-out; animation-delay: 0s !important; }
+  @keyframes arrive { from { transform: translateY(40%) scaleY(.8); opacity: 0; } }
+  @keyframes hop { 20% { transform: scale(1.06, .9); } 50% { transform: translateY(-16%) scale(.97, 1.05); } 82% { transform: scale(1.04, .95); } }
+}
+</style>
 </head>
 <body>
-  <p>
-    Redirecting to
-    <a href="./privacy.html">privacy policy</a>. Also available:
-    <a href="./terms.html">terms of service</a> and
-    <a href="./support.html">support</a>.
-  </p>
+<header>
+  <div class="stage">
+    <div class="word" aria-hidden="true">wabbi</div>
+    <div class="cast">
+      <button class="w w6" type="button" aria-label="Zebra wabbi"><img src="/home/zebra.webp" alt=""></button>
+      <button class="w w7" type="button" aria-label="Polka-dot wabbi"><img src="/home/polka.webp" alt=""></button>
+      <button class="w w4" type="button" aria-label="Dino wabbi"><img src="/home/dino.webp" alt=""></button>
+      <button class="w w5" type="button" aria-label="Cloud wabbi"><img src="/home/clouds.webp" alt=""></button>
+      <button class="w w2" type="button" aria-label="Tiger wabbi"><img src="/home/tiger.webp" alt=""></button>
+      <button class="w w3" type="button" aria-label="Koi wabbi"><img src="/home/koi.webp" alt=""></button>
+      <button class="w w1" type="button" aria-label="Black and white wabbi"><img src="/home/mascot.webp" alt=""></button>
+    </div>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>Hatch a wabbi.<br>Keep it happy by walking.</h1>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=home&amp;mt=8">Get Wabbi free</a>
+      <p class="note">For iPhone. No ads.</p>
+    </div>
+    <div class="scan"><img src="/home/qr.svg" alt="QR code for Wabbi on the App Store">Scan with your iPhone</div>
+  </div>
+</header>
+
+<main class="tiles">
+  <section class="tile hatch">
+    <div>
+      <h2>Who’s in the egg?</h2>
+      <p>Your first egg hatches right away. The rest hatch as you walk, and every wabbi comes out different.</p>
+    </div>
+    <div class="pic"><img src="/home/egg.webp" width="600" height="800" alt="A dark egg with glowing orange cracks" loading="lazy"></div>
+  </section>
+
+  <section class="tile walk">
+    <div>
+      <h2>Walking makes it happy.</h2>
+      <p>Hit your step goal and your wabbi has a great day. Start at 5,000 steps or pick your own. Your iPhone already counts them.</p>
+    </div>
+    <div class="pic"><img src="/home/walker.webp" alt="A blue wabbi with a rainbow horn, wearing sneakers" loading="lazy"></div>
+  </section>
+
+  <section class="tile home">
+    <div>
+      <h2>Give it a room.</h2>
+      <p>Steps earn Tokens. Tokens buy furniture.</p>
+    </div>
+    <div class="pic"><img src="/home/room.webp" alt="A bedroom with a bed, desk, rug and basketball hoop" loading="lazy"><img class="me" src="/home/teal.webp" alt="" loading="lazy"></div>
+  </section>
+
+  <section class="tile clubs">
+    <div>
+      <h2 id="club-title">Walk with a club.</h2>
+      <p id="club-text">Start one with your friends, your gym or your building, and add up your steps together.</p>
+    </div>
+    <div class="pic"><div class="stand">
+      <img class="on" style="left:4%;bottom:68%" src="/home/polka.webp" alt="" loading="lazy">
+      <img class="on" style="left:37.5%;bottom:98%" src="/home/bee.webp" alt="" loading="lazy">
+      <img class="on" style="left:71%;bottom:49%" src="/home/zebra.webp" alt="" loading="lazy">
+      <img class="pod" src="/home/podium.webp" alt="Three wabbis on a winners' podium" loading="lazy">
+    </div></div>
+  </section>
+</main>
+
+<div class="end">
+  <img src="/home/mascot.webp" alt="" loading="lazy">
+  <h2>Go meet yours.</h2>
+  <a class="cta" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=home&amp;mt=8">Get Wabbi free</a>
+</div>
+
+<footer>
+  <a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+</footer>
+
+<script>
+(function () {
+  // Name the January Walk-a-thon only while people can still join it (through Jan 17, on the visitor's clock).
+  if (new Date() < new Date(2027, 0, 18)) {
+    document.getElementById('club-title').textContent = 'The January Walk-a-thon.';
+    document.getElementById('club-text').textContent = 'Clubs race against clubs their size, Jan 1 to 31. Start one with your friends, your gym or your building. Join by Jan 17.';
+  }
+  // Tap a wabbi and it hops.
+  document.querySelectorAll('.w').forEach(function (b) {
+    b.addEventListener('click', function () { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); });
+  });
+})();
+</script>
 </body>
 </html>
