@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Makes a club's own poster and picture in the browser. No tracking, no cookies, nothing loaded from another site,
+     and nothing typed here leaves the phone. Typed values are only drawn on a canvas or set with textContent.
+     The code rule must match /invite/ and the app: [0-9A-HJKMNP-TV-Z]{8}; usernames [A-Za-z0-9_]{3,20}.
+     The QR opens the club's own /invite/ link, so App Store installs count as ct=club-<code>.
+     qrcode.js is qrcode-generator 1.4.4 by Kazuhiko Arase (MIT). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Walking Club Poster Maker, with Your Join Code | Wabbi</title>
+<meta name="description" content="Paste your Wabbi club link and get a poster to print and a picture to send, with a code people can scan to join. Free, nothing to sign up for.">
+<link rel="canonical" href="https://wabbiapp.com/walk/poster/">
+<link rel="icon" href="/home/icon.png">
+<link rel="apple-touch-icon" href="/home/icon.png">
+<meta name="theme-color" content="#F5CDA3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wabbi">
+<meta property="og:url" content="https://wabbiapp.com/walk/poster/">
+<meta property="og:title" content="Make a poster for your walking club">
+<meta property="og:description" content="Paste your club link. Print it or send it.">
+<meta property="og:image" content="https://wabbiapp.com/walk/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/guides/guide.css">
+<style>
+label { display: block; font-weight: 700; color: var(--ink); margin: 18px 0 6px; }
+input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: 500 18px/1.2 Inter, -apple-system, system-ui, sans-serif; }
+#go { margin-top: 20px; }
+#err { margin: 14px 0 0; font-weight: 700; color: #9C3B1F; }
+.out { display: grid; gap: 28px; }
+.out img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+.out .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+[hidden] { display: none !important; }
+@media (min-width: 700px) { .out { grid-template-columns: 1fr 1fr; align-items: start; } }
+#sheet { display: none; }
+@media print {
+  @page { margin: 0; }
+  /* Once a poster is made, printing this page prints only the poster. No class is taken off after printing:
+     iPhones can say "done" before they have drawn the page. */
+  body.made > *:not(#sheet) { display: none !important; }
+  body.made { background: #fff; }
+  body.made #sheet { display: block; position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/">wabbi</a>
+  <h1>Make your club’s poster</h1>
+  <p class="lede">Paste your club’s link. You’ll get a poster to print and a picture to send, with a code people scan to join.</p>
+  <div class="cast"><img src="/home/clouds.webp" alt=""><img class="mid" src="/home/koi.webp" alt=""><img src="/home/dino.webp" alt=""></div>
+</div></header>
+
+<main>
+  <form class="box" id="f">
+    <label for="name" style="margin-top:0">Club name</label>
+    <input id="name" maxlength="40" autocomplete="off" placeholder="Riverside Run Club">
+    <label for="link">Club link or code</label>
+    <input id="link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="wabbiapp.com/invite/?c=…">
+    <p class="small" style="margin:8px 0 0">In Wabbi, open your club and share its link. Copy it, then paste it here.</p>
+    <p id="err" role="alert" hidden></p>
+    <button id="go">Make my poster</button>
+  </form>
+
+  <section id="done" hidden>
+    <h2 id="ready" tabindex="-1">Here you go</h2>
+    <div class="out">
+      <div>
+        <img id="poster" alt="">
+        <div class="row"><button type="button" id="print">Print the poster</button><button type="button" class="quiet" id="save1">Save it</button></div>
+      </div>
+      <div>
+        <img id="pic" alt="">
+        <div class="row"><button type="button" id="save2">Send the picture</button></div>
+      </div>
+    </div>
+    <p style="margin-top:22px">Scan the code with your own iPhone before you hang it up. It should show your club’s invite page.</p>
+  </section>
+
+  <h2>No club yet?</h2>
+  <p>Get <a href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=poster&amp;mt=8">Wabbi, free on iPhone</a>, open Clubs and tap “Start a club”. Then come back with the link.<span id="wat"> Three people is enough for the <a href="/walk/">January Walk-a-thon</a>, and you can join until January 17.</span></p>
+
+  <h2>Where to put it</h2>
+  <ul>
+    <li>The lobby, gym or break room. Ask the front desk first.</li>
+    <li>By the elevator. People have time to scan while they wait.</li>
+    <li>The picture goes in the group chat, a story or the building newsletter.</li>
+  </ul>
+  <p class="small">Your club’s name and link stay on this page. We don’t save them.</p>
+</main>
+
+<footer><a href="/">Wabbi</a><a href="/walk/">Walk-a-thon</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+<img id="sheet" alt="">
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var INK = '#3D2E22', files = {};
+  // Joining closes January 17, 2027; after that the poster stops naming the Walk-a-thon.
+  var walkathon = new Date() < new Date(2027, 0, 18);
+  if (!walkathon) $('wat').hidden = true;
+
+  // Takes a whole pasted message, a link, or a bare code.
+  function read(text) {
+    var m = /[?&]c=([0-9A-Za-z]{8})(?![0-9A-Za-z])/.exec(text), u = /[?&]u=([A-Za-z0-9_]{3,20})(?![A-Za-z0-9_])/.exec(text);
+    var code = (m ? m[1] : text.trim()).toUpperCase();
+    if (!/^[0-9A-HJKMNP-TV-Z]{8}$/.test(code)) return null;
+    return { code: code, url: 'https://wabbiapp.com/invite/?c=' + code + (m && u ? '&u=' + u[1] : '') };
+  }
+
+  function load(src) {
+    return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
+  }
+
+  // Splits on words into at most `max` lines, at the biggest size that fits.
+  function fit(c, text, width, size, max) {
+    for (; size > 30; size -= 4) {
+      c.font = '800 ' + size + 'px Inter';
+      var lines = [''], ok = true;
+      text.split(/\s+/).forEach(function (w) {
+        var t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
+        if (c.measureText(t).width <= width) lines[lines.length - 1] = t;
+        else { if (c.measureText(w).width > width) ok = false; lines.push(w); }
+      });
+      if (!lines[0]) lines.shift();
+      if (ok && lines.length <= max) break;
+    }
+    return { lines: lines, size: size };
+  }
+
+  function draw(W, H, bg, club, name, art, printed) {
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'), k = W / 1080, y = 0;
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    function text(s, size, weight) { c.font = weight + ' ' + size * k + 'px Inter'; c.fillText(s, W / 2, y); }
+    if ('letterSpacing' in c) c.letterSpacing = '-0.02em';
+    y = 92 * k; text(walkathon ? 'January Walk-a-thon, Jan 1 to 31' : 'A walking club on Wabbi', 42, 700);
+    var h = fit(c, name, W - 110 * k, 124 * k, 2);
+    c.font = '800 ' + h.size + 'px Inter'; y += 34 * k;
+    h.lines.unshift('Walk with');
+    h.lines.forEach(function (l) { y += h.size * 1.02; c.fillText(l, W / 2, y); });
+    // Whatever is left between the headline and the footer lines is split between the QR card and the wabbis.
+    var foot = 176 * k, top = y + 50 * k, room = H - foot - top;
+    var pets = Math.min(room * .34, 330 * k), card = Math.min(room - pets + 26 * k, 600 * k);
+    var gap = (room - card - pets + 26 * k) / 2; top += gap;
+    var x = (W - card) / 2;
+    // wabbis stand in front of the card's bottom edge
+    c.fillStyle = '#fff'; c.beginPath();
+    var r = 40 * k; c.moveTo(x + r, top); c.arcTo(x + card, top, x + card, top + card, r); c.arcTo(x + card, top + card, x, top + card, r); c.arcTo(x, top + card, x, top, r); c.arcTo(x, top, x + card, top, r); c.fill();
+    var q = qrcode(0, 'M'); q.addData(club.url); q.make();
+    var n = q.getModuleCount(), cell = Math.floor((card - 40 * k) / (n + 4)), qx = Math.round(W / 2 - n * cell / 2), qy = Math.round(top + (card - n * cell) / 2);
+    c.fillStyle = INK;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) c.fillRect(qx + j * cell, qy + i * cell, cell, cell);
+    var py = top + card + 14 * k, wide = art.map(function (a) { return a.width / a.height * pets; }), sum = wide.reduce(function (a, b) { return a + b; }, 0), sp = Math.min(26 * k, (W - 60 * k - sum) / (art.length - 1)), px = (W - sum - sp * (art.length - 1)) / 2;
+    art.forEach(function (a, i) { c.drawImage(a, px, py, wide[i], pets); px += wide[i] + sp; });
+    c.fillStyle = INK;
+    y = H - 84 * k; text(printed ? 'Scan to get Wabbi, free on iPhone.' : 'Scan it, or ask me for the link.', 50, 800);
+    y = H - 34 * k; text('Have Wabbi? Clubs, Join with a code: ' + club.code, 32, 600);
+    return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+  }
+
+  function show(id, blob, file, alt) {
+    if (files[id]) URL.revokeObjectURL(files[id].url);
+    var url = URL.createObjectURL(blob);
+    files[id] = { url: url, file: new File([blob], file, { type: 'image/png' }) };
+    $(id).src = url; $(id).alt = alt;
+  }
+
+  function hand(id) {
+    var f = files[id];
+    if (navigator.canShare && navigator.canShare({ files: [f.file] })) { navigator.share({ files: [f.file] }).catch(function () {}); return; }
+    var a = document.createElement('a'); a.href = f.url; a.download = f.file.name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function fail(msg, field) { $('err').textContent = msg; $('err').hidden = false; $(field).focus(); }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault(); $('err').hidden = true;
+    var name = $('name').value.trim(), club = read($('link').value);
+    if (!name) return fail('Add your club’s name.', 'name');
+    if (!club) return fail('That doesn’t look like a club link. It should have ?c= and eight letters or numbers.', 'link');
+    $('go').disabled = true;
+    Promise.all([Promise.all(['zebra', 'tiger', 'walker', 'polka'].map(function (n) { return load('/home/' + n + '.webp'); })), document.fonts.load('800 60px Inter'), document.fonts.load('700 42px Inter')])
+      .then(function (r) {
+        return Promise.all([draw(1700, 2200, '#F5CDA3', club, name, r[0], true), draw(1080, 1350, '#B7D3A9', club, name, r[0], false)]);
+      })
+      .then(function (b) {
+        show('poster', b[0], 'club-poster.png', 'Poster to print for ' + name);
+        show('pic', b[1], 'club-picture.png', 'Picture to send for ' + name);
+        $('sheet').src = files.poster.url; document.body.classList.add('made');
+        $('done').hidden = false; $('ready').focus({ preventScroll: true }); $('done').scrollIntoView({ behavior: 'smooth' });
+      })
+      .catch(function () { fail('The poster didn’t load. Check your connection and try again.', 'link'); })
+      .then(function () { $('go').disabled = false; });
+  });
+  // A link can bring the club with it: /walk/poster/#c=<code>&n=<name>. After the # it never reaches a server.
+  var given = new URLSearchParams(location.hash.slice(1));
+  if (given.get('c')) {
+    $('link').value = given.get('c').slice(0, 8); $('name').value = (given.get('n') || '').slice(0, 40);
+    if ($('name').value) $('go').click();
+  }
+  $('save1').addEventListener('click', function () { hand('poster'); });
+  $('save2').addEventListener('click', function () { hand('pic'); });
+  $('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
