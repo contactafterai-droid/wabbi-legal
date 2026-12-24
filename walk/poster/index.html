@@ -69,6 +69,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
       <div>
         <img id="poster" alt="">
         <div class="row"><button type="button" id="print">Print the poster</button><button type="button" class="quiet" id="save1">Save it</button></div>
+        <p class="small" id="how" style="margin:10px 0 0" hidden>To print, tap the button, then find Print in the list. You may need to tap View More.</p>
       </div>
       <div>
         <img id="pic" alt="">
@@ -105,12 +106,12 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var INK = '#3D2E22', files = {};
+  var INK = '#3D2E22', files = {}, sheet;
   // Joining closes January 17, 2027; after that the poster stops naming the Walk-a-thon.
   var walkathon = new Date() < new Date(2027, 0, 18);
   if (!walkathon) $('wat').hidden = true;
   var touch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (touch) { $('print').textContent = 'Print or save the poster'; $('save1').hidden = true; }
+  if (touch) { $('print').textContent = 'Print the poster'; $('how').hidden = false; }
 
   // Takes a whole pasted message, a link, or a bare code.
   function read(text) {
@@ -169,7 +170,35 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     c.fillStyle = INK;
     y = H - 84 * k; text(printed ? 'Scan to get Wabbi, free on iPhone.' : 'Scan it, or ask me for the link.', 50, 800);
     y = H - 34 * k; text('Have Wabbi? Clubs, Join with a code: ' + club.code, 32, 600);
-    return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+    return new Promise(function (ok) {
+      cv.toBlob(function (png) {
+        if (!printed) return ok({ png: png });
+        cv.toBlob(function (jpg) { jpg.arrayBuffer().then(function (b) { ok({ png: png, pdf: pdf(new Uint8Array(b), W, H) }); }); }, 'image/jpeg', .93);
+      }, 'image/png');
+    });
+  }
+
+  // One Letter page holding the poster. iPhones print a picture at photo size and a PDF at its page size.
+  function pdf(jpg, W, H) {
+    var parts = [], at = 0, marks = [], enc = new TextEncoder();
+    function put(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); at += b.length; }
+    function obj(n, body, data) {
+      marks[n] = at; put(n + ' 0 obj\n' + body + '\n');
+      if (data) { put('stream\n'); put(data); put('\nendstream\n'); }
+      put('endobj\n');
+    }
+    var page = enc.encode('q 612 0 0 792 0 0 cm /P Do Q');
+    put('%PDF-1.4\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /P 5 0 R >> >> /Contents 4 0 R >>');
+    obj(4, '<< /Length ' + page.length + ' >>', page);
+    obj(5, '<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>', jpg);
+    var start = at;
+    put('xref\n0 6\n0000000000 65535 f \n');
+    for (var i = 1; i < 6; i++) put(String(marks[i]).padStart(10, '0') + ' 00000 n \n');
+    put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + start + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
   }
 
   function show(id, blob, file, alt) {
@@ -179,8 +208,8 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     $(id).src = url; $(id).alt = alt;
   }
 
-  function hand(id) {
-    var f = files[id];
+  function hand(id, other) {
+    var f = other ? { file: other, url: URL.createObjectURL(other) } : files[id];
     if (navigator.canShare && navigator.canShare({ files: [f.file] })) { navigator.share({ files: [f.file] }).catch(function () {}); return; }
     var a = document.createElement('a'); a.href = f.url; a.download = f.file.name; document.body.appendChild(a); a.click(); a.remove();
   }
@@ -218,8 +247,9 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
         return Promise.all([draw(1700, 2200, '#F5CDA3', club, name, r[0], true), draw(1080, 1350, '#B7D3A9', club, name, r[0], false)]);
       })
       .then(function (b) {
-        show('poster', b[0], 'club-poster.png', 'Poster to print for ' + name);
-        show('pic', b[1], 'club-picture.png', 'Picture to send for ' + name);
+        show('poster', b[0].png, 'club-poster.png', 'Poster to print for ' + name);
+        show('pic', b[1].png, 'club-picture.png', 'Picture to send for ' + name);
+        sheet = new File([b[0].pdf], 'club-poster.pdf', { type: 'application/pdf' });
         words(name, club.url);
         $('sheet').src = files.poster.url; document.body.classList.add('made');
         $('done').hidden = false; $('ready').focus({ preventScroll: true }); $('done').scrollIntoView({ behavior: 'smooth' });
@@ -236,7 +266,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
   $('save1').addEventListener('click', function () { hand('poster'); });
   $('save2').addEventListener('click', function () { hand('pic'); });
   $('print').addEventListener('click', function () {
-    if (touch) hand('poster'); else $('sheet').decode().then(function () { window.print(); }, function () { window.print(); });
+    if (touch) hand('poster', sheet); else $('sheet').decode().then(function () { window.print(); }, function () { window.print(); });
   });
 })();
 </script>
