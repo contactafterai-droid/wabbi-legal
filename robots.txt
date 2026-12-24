@@ -1,0 +1,5 @@
+# Everyone may read the site, including the AI search crawlers (OAI-SearchBot, Claude-SearchBot, Claude-User, PerplexityBot).
+User-agent: *
+Allow: /
+
+Sitemap: https://wabbiapp.com/sitemap.xml

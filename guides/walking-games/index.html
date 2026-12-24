@@ -1,0 +1,165 @@
+<!doctype html>
+<!--
+  Search page. One file; pictures and font come from /home/. No tracking, no cookies.
+  Facts about other games come from their own US App Store pages, read on Dec 23, 2026. Re-read them before changing the date.
+  One App Store button, ct=guide_walking_games.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking games that use your real steps (iPhone, 2026)</title>
+<meta name="description" content="Six iPhone games that run on your real steps, compared by the people who make one of them. What each does well, and where it falls short.">
+<link rel="canonical" href="https://wabbiapp.com/guides/walking-games/">
+<link rel="icon" href="/home/icon.png">
+<link rel="apple-touch-icon" href="/home/icon.png">
+<meta name="theme-color" content="#F5CDA3">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wabbi">
+<meta property="og:url" content="https://wabbiapp.com/guides/walking-games/">
+<meta property="og:title" content="Walking games that use your real steps">
+<meta property="og:description" content="Six iPhone games that run on your real steps, compared by the people who make one of them. What each does well, and where it falls short.">
+<meta property="og:image" content="https://wabbiapp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/home/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do walking games count steps when the app is closed?", "acceptedAnswer": {"@type": "Answer", "text": "All six can, if you let them read Apple Health. A walk counts even if you didn’t open the game first."}}, {"@type": "Question", "name": "Do I need an Apple Watch?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your iPhone counts your steps when you carry it."}}, {"@type": "Question", "name": "Which ones don’t use my location?", "acceptedAnswer": {"@type": "Answer", "text": "Wabbi never asks for it. Pikmin Bloom and Pokémon GO are map games, so they need it."}}, {"@type": "Question", "name": "Are they free?", "acceptedAnswer": {"@type": "Answer", "text": "All six are free to download. Most sell extras or a subscription. In Wabbi, the Tokens you earn by walking can’t be bought."}}, {"@type": "Question", "name": "Is Wabbi on Android?", "acceptedAnswer": {"@type": "Answer", "text": "No, only iPhone and iPad. Pikmin Bloom and Pokémon GO are on both iPhone and Android."}}]}</script>
+<style>
+@font-face { font-family: Inter; src: url(/home/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #3D2E22; --text: #564A3E; --bg: #FBF2E4; --cream: #FFFBF4; --peach: #F5CDA3; --honey: #F3CF93; --sage: #B7D3A9; --sky: #BCD3EA; --lav: #D3C4EA; --orange: #F0A868; --on-orange: #5F340F; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 18px/1.5 Inter, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; }
+h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+
+header { background: var(--peach); border-radius: 0 0 40px 40px; padding: 22px 24px 0; overflow: hidden; }
+.brand { display: inline-block; padding: 6px 0; font-weight: 800; font-size: 26px; letter-spacing: -.05em; text-decoration: none; }
+header h1 { font-size: clamp(40px, 11.4vw, 84px); letter-spacing: -.045em; line-height: 1; max-width: 11em; margin-top: 18px; }
+.brand + h1 { margin-top: 14px; }
+header p { margin-top: 16px; color: var(--ink); max-width: 31em; }
+.cast { display: flex; align-items: flex-end; justify-content: center; gap: 1%; margin: 22px auto 0; max-width: 520px; padding-bottom: 22px; }
+.cast img { width: 31%; height: auto; }
+.cast img:nth-child(2) { width: 37%; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+.ours { background: var(--cream); border-radius: 36px; padding: 34px 26px 36px; margin-top: 40px; }
+.ours h2, .game h2 { font-size: clamp(32px, 8.6vw, 48px); }
+.ours p, .game p { margin-top: 12px; color: var(--ink); max-width: 34em; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 40px; margin-top: 24px; border-radius: 999px; background: var(--orange); color: var(--on-orange); font-size: 20px; font-weight: 700; text-decoration: none; }
+.cta:hover { background: #EA9A54; }
+.pet { width: 56%; max-width: 250px; height: auto; margin: 26px auto 0; }
+dl { margin: 26px 0 0; color: var(--ink); max-width: 34em; }
+dt { font-weight: 800; }
+dd { margin: 2px 0 14px; }
+.lead { font-size: clamp(30px, 8vw, 44px); padding: 64px 10px 0; }
+.games { display: grid; gap: 16px; margin-top: 24px; }
+.game { border-radius: 36px; padding: 34px 26px 30px; }
+.sage { background: var(--sage); } .sky { background: var(--sky); } .lav { background: var(--lav); } .honey { background: var(--honey); }
+.game .facts { margin-top: 8px; font-size: 16px; }
+.game .facts a { display: block; width: fit-content; padding: 8px 0; font-weight: 700; }
+.faq { max-width: 760px; margin: 0 auto; padding: 0 10px; }
+.faq h3 { font-size: 22px; margin-top: 32px; letter-spacing: -.02em; }
+.faq p { margin-top: 8px; }
+.faq .src { margin-top: 48px; font-size: 16px; }
+footer { padding: 56px 24px 44px; text-align: center; font-size: 16px; }
+footer a { color: var(--text); display: inline-block; padding: 10px 12px; text-decoration: none; }
+
+@media (min-width: 860px) {
+  header { border-radius: 0 0 56px 56px; padding: 30px 48px 0; }
+  .top { max-width: 1144px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 40px; }
+  .top > div:first-child { padding-bottom: 56px; }
+  .cast { margin: 0; padding-bottom: 40px; }
+  main { padding: 0 32px; }
+  .ours { display: grid; grid-template-columns: 1fr 340px; align-items: center; gap: 48px; padding: 56px; border-radius: 44px; margin-top: 56px; }
+  .pet { width: 100%; max-width: 300px; margin: 0 auto; }
+  .games { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .game { padding: 44px 44px 36px; border-radius: 44px; }
+  .game:last-child { grid-column: 1 / -1; }
+  .lead { padding: 96px 0 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <a class="brand" href="/">wabbi</a>
+      <h1>Walking games that use your real steps</h1>
+      <p>Six for iPhone. We make one of them, Wabbi, so we’ve said where each of the others beats it.</p>
+    </div>
+    <div class="cast"><img src="/home/tiger.webp" alt=""><img src="/home/koi.webp" alt=""><img src="/home/bee.webp" alt=""></div>
+  </div>
+</header>
+
+<main>
+  <section class="ours">
+    <div>
+      <h2>Wabbi, the one we make</h2>
+      <p>Hatch a wabbi and keep it happy by walking. Reach your step goal and it has a great day. Steps earn Tokens for snacks and furniture, and new eggs hatch as you walk.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=guide_walking_games&amp;mt=8">Get Wabbi free</a>
+      <dl>
+        <dt>Pick it if</dt><dd>You want a pet and a home to fill, not a map to chase. Nothing sad happens on a day off. You just earn less.</dd>
+        <dt>Know before you start</dt><dd>We’re two people in Chicago, and the app is small and new, so the weekly step board is small too. There’s no Apple Watch app or widget.</dd>
+      </dl>
+    </div>
+    <img class="pet" src="/home/walker.webp" alt="A blue wabbi with a rainbow horn, wearing sneakers" loading="lazy">
+  </section>
+
+  <h2 class="lead">Five more worth trying</h2>
+  <div class="games">
+  <article class="game sage">
+    <h2>Pikmin Bloom</h2>
+    <p>A map game. Walking turns up seedlings and fruit for your squad of Pikmin, and you leave flowers behind on a map you share with other players.</p>
+    <dl><dt>Better than ours at</dt><dd>Weekly Challenges with friends who live far away, and over 150 kinds of dressed-up Pikmin to collect.</dd><dt>Know before you start</dt><dd>It uses your location. Its own listing warns that GPS in the background can drain the battery.</dd></dl>
+    <p class="facts">4.8 from about 73,000 ratings. Free, with in-app purchases. <a href="https://apps.apple.com/us/app/pikmin-bloom-walking-game/id1556357398">See Pikmin Bloom on the App Store</a></p>
+  </article>
+  <article class="game sky">
+    <h2>Pokémon GO</h2>
+    <p>You explore the real world to find and catch Pokémon. Walk with a Buddy Pokémon to make your Pokémon stronger and earn rewards.</p>
+    <dl><dt>Better than ours at</dt><dd>Raids and Gym battles with other people, and more to do than any other game here.</dd><dt>Know before you start</dt><dd>Steps are one part of it, not the whole game. It uses your location, and its listing gives the same battery warning.</dd></dl>
+    <p class="facts">4.0 from about 659,000 ratings. Free, with in-app purchases. <a href="https://apps.apple.com/us/app/pok%C3%A9mon-go/id1094591345">See Pokémon GO on the App Store</a></p>
+  </article>
+  <article class="game lav">
+    <h2>Walkr</h2>
+    <p>Your steps become fuel for a spaceship. You fly between 100+ planets and help the creatures who live there.</p>
+    <dl><dt>Better than ours at</dt><dd>A long trip to look forward to, and fleets you can join with other players.</dd><dt>Know before you start</dt><dd>It’s about planets and missions. There’s no pet to look after.</dd></dl>
+    <p class="facts">4.5 from about 8,100 ratings. Free, with an optional subscription. <a href="https://apps.apple.com/us/app/walkr-gamified-fitness-walk/id834805518">See Walkr on the App Store</a></p>
+  </article>
+  <article class="game honey">
+    <h2>Fantasy Hike</h2>
+    <p>Your steps move you along one long quest, from a cozy hole in the ground to Mount Fire.</p>
+    <dl><dt>Better than ours at</dt><dd>One story with an end, friends you can race on the map, and syncing from Apple Watch.</dd><dt>Know before you start</dt><dd>There’s no pet to look after and no home to fill.</dd></dl>
+    <p class="facts">4.8 from about 15,000 ratings. Free, with ads and in-app purchases. <a href="https://apps.apple.com/us/app/fantasy-hike/id1557127861">See Fantasy Hike on the App Store</a></p>
+  </article>
+  <article class="game sage">
+    <h2>Step Pals</h2>
+    <p>The closest to ours. You hatch a pixel pet that does well when you hit your daily steps.</p>
+    <dl><dt>Better than ours at</dt><dd>It has an Apple Watch app and a Home Screen widget. We have neither yet.</dd><dt>Know before you start</dt><dd>It’s stricter. Miss a day and your pet’s health drops. Miss too many and you start again with a new one.</dd></dl>
+    <p class="facts">4.2 from 119 ratings. Free, with an optional subscription. <a href="https://apps.apple.com/us/app/step-pals-walking-pet-game/id6747041627">See Step Pals on the App Store</a></p>
+  </article>
+  </div>
+
+  <h2 class="lead" style="text-align:center">Common questions</h2>
+  <section class="faq">
+    <h3>Do walking games count steps when the app is closed?</h3>
+    <p>All six can, if you let them read Apple Health. A walk counts even if you didn’t open the game first.</p>
+    <h3>Do I need an Apple Watch?</h3>
+    <p>No. Your iPhone counts your steps when you carry it.</p>
+    <h3>Which ones don’t use my location?</h3>
+    <p>Wabbi never asks for it. Pikmin Bloom and Pokémon GO are map games, so they need it.</p>
+    <h3>Are they free?</h3>
+    <p>All six are free to download. Most sell extras or a subscription. In Wabbi, the Tokens you earn by walking can’t be bought.</p>
+    <h3>Is Wabbi on Android?</h3>
+    <p>No, only iPhone and iPad. Pikmin Bloom and Pokémon GO are on both iPhone and Android.</p>
+    <p class="src">Everything about the other games comes from their own US App Store pages, read on December 23, 2026. Ratings and features change, so check before you download. Spotted a mistake? <a href="/support.html">Tell us</a> and we’ll fix it.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="/">Home</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+</footer>
+</body>
+</html>
