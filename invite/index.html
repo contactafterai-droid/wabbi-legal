@@ -20,8 +20,17 @@
   insertAdjacentHTML, or a template literal into innerHTML.
 
   ⚠️ NO TRACKING. No analytics, no cookies, no fonts from a CDN, no pixels, no
-  third-party requests of any kind. The page is one file and loads nothing.
+  third-party requests of any kind. The only things it loads are this site's own
+  font and three wabbi pictures from /home/, and it works without them.
   (invite/share.jpg is fetched only by link-preview bots, never by the page.)
+
+  "OPEN MY INVITE" (Dec 24, 2026). After installing, people had to find the
+  message again and tap its link. The button opens wabbi://invite?c=…&u=…, which
+  the app reads exactly like this page's own link (parseInviteUrl in
+  src/lib/pendingInvite.ts, route src/app/invite.tsx), signed in or not. A plain
+  https link can't do this: iOS keeps a tap on wabbiapp.com inside Safari when
+  the page is already on wabbiapp.com. Only values that passed the same checks
+  as below go into it.
 
   APP STORE CAMPAIGN LINK (founder ADDENDUM-11, 2026-12-17). The "Get Wabbi"
   button carries Apple's own campaign fields, read only in App Store Connect:
@@ -63,159 +72,133 @@
 <meta name="twitter:image" content="https://wabbiapp.com/invite/share.jpg">
 <meta name="twitter:image:alt" content="Five wabbis standing together">
 <style>
-  :root {
-    --bg: #FBF2E4;
-    --surface: #FFFBF4;
-    --border: #EFE2CE;
-    --primary: #F0A868;
-    --on-primary: #5F340F;
-    --text: #564A3E;
-    --muted: #73675A;
-  }
+  @font-face { font-family: Inter; src: url(/home/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    justify-content: center;
-    padding: 32px 20px 56px;
-    min-height: 100vh;
-  }
-  main { width: 100%; max-width: 420px; text-align: center; }
-  .mark { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-size: 27px; line-height: 1.25; font-weight: 600; margin: 26px 0 0; }
-  /* The username can be long or unbroken — never let it push the layout wide. */
-  .who { overflow-wrap: anywhere; }
-  .lede { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 14px 0 0; }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
-    margin: 28px 0 0;
-    text-align: left;
-  }
-  .card h2 { font-size: 14px; margin: 0 0 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-  ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; }
-  code {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1px 6px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-  }
-  .cta {
-    display: inline-block;
-    margin: 28px 0 0;
-    padding: 15px 34px;
-    background: var(--primary);
-    color: var(--on-primary);
-    font-size: 17px;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 999px;
-  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FBF2E4; color: #564A3E; font: 500 18px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .top { background: #F5CDA3; border-radius: 0 0 40px 40px; padding: 18px 24px 0; text-align: center; overflow: hidden; }
+  .mark { margin: 0; font-weight: 800; font-size: 24px; letter-spacing: -.05em; color: #3D2E22; }
+  h1 { max-width: 15em; margin: 14px auto 0; font-size: clamp(32px, 8.6vw, 48px); font-weight: 800; letter-spacing: -.035em; line-height: 1.06; color: #3D2E22; text-wrap: balance; overflow-wrap: anywhere; }
+  h1.long { font-size: clamp(26px, 7vw, 48px); }
+  .lede { max-width: 25em; margin: 14px auto 0; color: #3D2E22; text-wrap: pretty; }
+  .cast { display: flex; justify-content: center; align-items: flex-end; gap: 2%; margin-top: 16px; }
+  .cast img { display: block; height: 104px; width: auto; }
+  .cast img:nth-child(2) { height: 128px; }
+  main { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .note, .step { background: #FFFBF4; border-radius: 28px; padding: 22px; margin-top: 16px; }
+  .note { background: #BCD3EA; color: #3D2E22; }
+  .note p, .step p { margin: 0; text-wrap: pretty; }
+  .step h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; color: #3D2E22; }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 16px; border-radius: 999px; background: #F0A868; color: #5F340F; font-size: 19px; font-weight: 700; text-decoration: none; }
+  .cta.two { background: #F3CF93; color: #3D2E22; }
   .cta:active { opacity: .75; }
-  footer { margin: 40px 0 0; font-size: 13px; color: var(--muted); }
-  footer a { color: var(--muted); }
-  @media (prefers-color-scheme: dark) {
-    /* The app is light-only; keep the page legible rather than inventing a
-       dark palette that does not exist in the product. */
-    body { background: var(--bg); color: var(--text); }
-  }
+  .cta:focus-visible { outline: 3px solid #3D2E22; outline-offset: 3px; }
+  .step .small { margin-top: 14px; font-size: 16px; }
+  code { font: inherit; font-weight: 800; color: #3D2E22; overflow-wrap: anywhere; }
+  footer { padding: 40px 20px 44px; text-align: center; font-size: 16px; }
+  footer a { color: #564A3E; display: inline-block; padding: 8px 10px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<header class="top">
+  <p class="mark">wabbi</p>
+  <h1 id="headline">You've been invited to Wabbi</h1>
+  <p class="lede" id="lede">A free iPhone app where you hatch a wabbi and keep it happy by walking.</p>
+  <div class="cast"><img src="/home/teal.webp" alt=""><img src="/home/tiger.webp" alt=""><img src="/home/polka.webp" alt=""></div>
+</header>
+
 <main>
-  <p class="mark">Wabbi</p>
-
-  <h1><span id="headline">You've been invited to Wabbi</span></h1>
-
-  <p class="lede">
-    Wabbi is a free app where you hatch a wabbi and keep it happy by walking.
-    Walk, hatch, feed, repeat.
-  </p>
-
-  <a class="cta" id="get" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=invite&amp;mt=8">Get Wabbi — free</a>
-
-  <div class="card">
-    <h2>Two steps</h2>
-    <ol>
-      <li>Download Wabbi and open it.</li>
-      <li id="step2">When Wabbi asks who invited you, enter their username.</li>
-    </ol>
-  </div>
-
-  <footer>
-    iPhone, free, no ads.<br>
-    <a href="https://wabbiapp.com/privacy.html">Privacy</a> ·
-    <a href="https://wabbiapp.com/terms.html">Terms</a> ·
-    <a href="https://wabbiapp.com/support.html">Support</a>
-  </footer>
+  <div class="note" id="device" hidden><p id="device-text"></p></div>
+  <section class="step">
+    <h2>1. Get Wabbi</h2>
+    <p>It's free, with no ads.</p>
+    <a class="cta" id="get" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=invite&amp;mt=8">Get Wabbi free</a>
+  </section>
+  <section class="step">
+    <h2 id="step2-title">2. Say who invited you</h2>
+    <p id="step2">When Wabbi asks who invited you, enter their username.</p>
+    <a class="cta two" id="open" hidden>Open my invite</a>
+    <p class="small" id="step2-more" hidden></p>
+  </section>
+  <div class="note" id="wat" hidden><p>The January Walk-a-thon runs January 1 to 31: clubs race clubs their own size. Join your club by January 17. <a href="/walk/" style="color:inherit">How it works</a></p></div>
 </main>
+
+<footer>
+  <a href="/what-is-wabbi/">What is Wabbi?</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a>
+</footer>
 
 <script>
 (function () {
-  // ⚠️ textContent ONLY. See the header comment — this value is attacker-
+  // ⚠️ textContent ONLY. See the header comment — these values are attacker-
   // controlled via the query string and must never reach innerHTML.
   var params = new URLSearchParams(window.location.search);
+  function el(id) { return document.getElementById(id); }
+  function say(id, text) { el(id).textContent = text; }
 
-  // ⚠️ A CLUB CODE NEVER NAMES THE CLUB ON THE OPEN WEB. `preview_club_invite`
-  // refuses an anonymous caller BY DESIGN — a club is private, and its name is
-  // not ours to print to anyone who guesses a URL. So `?c=` gets a deliberately
-  // GENERIC headline and the code is never echoed back either: the app reads it
-  // from the link itself. Do not "improve" this by fetching the name.
-  var club = params.get('c') || '';
-  if (/^[0-9A-HJKMNP-TV-Z]{8}$/.test(club.toUpperCase())) {
-    // App Store campaign: ct=club-<code>, lowercased; the regex above guarantees
-    // only [0-9a-z] reach the URL. setAttribute, never innerHTML.
-    document.getElementById('get').setAttribute('href',
-      'https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&ct=club-' +
-      club.toLowerCase() + '&mt=8');
-    var h = document.getElementById('headline');
-    h.textContent = '';
-    h.appendChild(document.createTextNode("You've been invited to a club on Wabbi"));
-    var s2 = document.getElementById('step2');
-    s2.textContent = '';
-    s2.appendChild(document.createTextNode(
-      'Open Wabbi and tap the link again — it carries the invite for you.'));
-    document.title = "You've been invited to a club on Wabbi";
-    return;
+  // Wabbi is iPhone only, so say it before someone taps a button that can't work.
+  var ua = navigator.userAgent;
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!apple) {
+    say('device-text', /Android/.test(ua)
+      ? "Wabbi is only on iPhone, so this invite won't work on Android."
+      : 'Open this link on your iPhone. The app and your invite are both there.');
+    el('device').hidden = false;
   }
-
-  var raw = params.get('u') || '';
 
   // ⚠️ THIS MUST MATCH THE APP'S OWN RULE EXACTLY. The LIVE set_username body
   // (mig 116, hotfixed by mig 117) enforces /^[A-Za-z0-9_]{3,20}$/ — the same
   // expression, the same bounds. It is mirrored in src/lib/referrals.ts as
   // USERNAME_RE; change all three together or the page will echo a string the
   // app can never resolve.
-  //
-  // It read {1,30} until 2026-09-30: a harmless SUPERSET (all 79 live usernames
-  // matched either way, so nothing regressed) but a loose one — a 1- or 25-char
-  // ?u= is not a real handle and should fall back to the generic headline rather
-  // than be printed back to the visitor as if it were someone's name.
+  var raw = params.get('u') || '';
   var name = /^[A-Za-z0-9_]{3,20}$/.test(raw) ? raw : '';
+
+  if (name.length > 14) el('headline').className = 'long'; // a 20-letter name still fits on one line at 375
+
+  // ⚠️ A CLUB CODE NEVER NAMES THE CLUB ON THE OPEN WEB. `preview_club_invite`
+  // refuses an anonymous caller BY DESIGN — a club is private, and its name is
+  // not ours to print to anyone who guesses a URL. So `?c=` never shows the
+  // club's name or the code: the app reads the code from the link itself. Do
+  // not "improve" this by fetching the name.
+  var club = (params.get('c') || '').toUpperCase();
+  if (/^[0-9A-HJKMNP-TV-Z]{8}$/.test(club)) {
+    // App Store campaign: ct=club-<code>, lowercased; the regex above guarantees
+    // only [0-9a-z] reach the URL. setAttribute, never innerHTML.
+    el('get').setAttribute('href',
+      'https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&ct=club-' + club.toLowerCase() + '&mt=8');
+    var title = (name ? name + ' invited you' : "You've been invited") + ' to a club on Wabbi';
+    say('headline', title);
+    document.title = title;
+    say('lede', 'Wabbi is a free iPhone app where you hatch a wabbi and keep it happy by walking. In a club, your steps add up together.');
+    say('step2-title', '2. Come back and join');
+    say('step2', 'Once Wabbi is on your phone, come back to this page and tap the button.');
+    open('wabbi://invite?c=' + club + (name ? '&u=' + name : ''));
+    say('step2-more', 'If nothing happens, tap the invite link in your message again.');
+    // The last day to join is January 17, 2027, on the visitor's clock.
+    if (new Date() < new Date(2027, 0, 18)) el('wat').hidden = false;
+    return;
+  }
   if (!name) return;
 
-  var headline = document.getElementById('headline');
-  headline.textContent = '';
-  headline.appendChild(document.createTextNode(name));
-  headline.appendChild(document.createTextNode(' invited you to Wabbi'));
-
-  var step2 = document.getElementById('step2');
-  step2.textContent = '';
-  step2.appendChild(document.createTextNode('When Wabbi asks who invited you, enter '));
+  say('headline', name + ' invited you to Wabbi');
+  document.title = name + ' invited you to Wabbi';
+  say('step2-title', '2. Come back and open your invite');
+  say('step2', 'Once Wabbi is on your phone, come back to this page and tap the button.');
+  open('wabbi://invite?u=' + name);
+  say('step2-more', 'Or, when Wabbi asks who invited you, enter ');
   var code = document.createElement('code');
   code.textContent = name;
-  step2.appendChild(code);
-  step2.appendChild(document.createTextNode('.'));
+  el('step2-more').appendChild(code);
+  el('step2-more').appendChild(document.createTextNode('.'));
 
-  document.title = name + ' invited you to Wabbi';
+  // Only on an iPhone or iPad: anywhere else the link has nothing to open.
+  function open(url) {
+    if (!apple) { say('step2', 'Once Wabbi is on your iPhone, open this link there.'); return; }
+    el('step2-more').hidden = false;
+    el('open').setAttribute('href', url);
+    el('open').hidden = false;
+  }
 })();
 </script>
 </body>
