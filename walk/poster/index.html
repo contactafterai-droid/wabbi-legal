@@ -35,11 +35,12 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
 #sheet { display: none; }
 @media print {
   @page { margin: 0; }
-  /* Once a poster is made, printing this page prints only the poster. No class is taken off after printing:
-     iPhones can say "done" before they have drawn the page. */
+  /* Once a poster is made, printing this page prints only the poster.
+     iPhone and iPad never come here: their Safari printed a blank page (Dec 24), so the button there opens the
+     share sheet, which has its own Print. */
   body.made > *:not(#sheet) { display: none !important; }
   body.made { background: #fff; }
-  body.made #sheet { display: block; position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  body.made #sheet { display: block; width: 100%; height: 99vh; object-fit: contain; }
 }
 </style>
 </head>
@@ -108,6 +109,8 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
   // Joining closes January 17, 2027; after that the poster stops naming the Walk-a-thon.
   var walkathon = new Date() < new Date(2027, 0, 18);
   if (!walkathon) $('wat').hidden = true;
+  var touch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (touch) { $('print').textContent = 'Print or save the poster'; $('save1').hidden = true; }
 
   // Takes a whole pasted message, a link, or a bare code.
   function read(text) {
@@ -232,7 +235,9 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
   }
   $('save1').addEventListener('click', function () { hand('poster'); });
   $('save2').addEventListener('click', function () { hand('pic'); });
-  $('print').addEventListener('click', function () { window.print(); });
+  $('print').addEventListener('click', function () {
+    if (touch) hand('poster'); else $('sheet').decode().then(function () { window.print(); }, function () { window.print(); });
+  });
 })();
 </script>
 </body>
