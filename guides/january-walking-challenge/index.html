@@ -130,6 +130,9 @@ td.easy { background: var(--sky); }
   input.addEventListener('input', draw);
   document.getElementById('print').addEventListener('click', function () { window.print(); });
   draw();
+  // ?from=pin1 on a link we post becomes ct=guide_january_pin1 on the App Store button. Nothing is stored.
+  var from = new URLSearchParams(location.search).get('from') || '';
+  if (/^[a-z0-9]{1,10}$/.test(from)) document.querySelectorAll('a[href*="ct=guide_january"]').forEach(function (l) { l.href = l.href.replace('ct=guide_january', 'ct=guide_january_' + from); });
 })();
 </script>
 </body>
