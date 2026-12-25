@@ -86,6 +86,16 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     <div class="box"><pre id="m2"></pre><button type="button" class="quiet" data-copy="m2">Copy</button></div>
     <h3>For an email or newsletter</h3>
     <div class="box"><pre id="m3"></pre><button type="button" class="quiet" data-copy="m3">Copy</button></div>
+
+    <h2>Once people have joined</h2>
+    <p>A quiet club is easy to forget. Three short messages keep it going.</p>
+    <h3>The day they join</h3>
+    <div class="box"><pre id="m4"></pre><button type="button" class="quiet" data-copy="m4">Copy</button></div>
+    <h3>Midweek</h3>
+    <div class="box"><pre id="m5">Anyone up for a walk this week? I’m going [day] at [time], from [place]. Twenty minutes, nobody gets left behind. If you can’t make it, send us a photo from yours.</pre><button type="button" class="quiet" data-copy="m5">Copy</button></div>
+    <h3>Every Sunday</h3>
+    <div class="box"><pre id="m6">We walked [total] steps together this week. Best moment? Mine was [something you saw]. New week starts tomorrow, so bring a friend if you’ve got one.</pre><button type="button" class="quiet" data-copy="m6">Copy</button></div>
+    <p class="small">Fill in the [brackets] before you send. Share the club’s total, not a list of who walked least.</p>
   </section>
 
   <h2>No club yet?</h2>
@@ -219,6 +229,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
       (walkathon ? ', and in January we race clubs our size' : '') + '. It’s free on iPhone. Want in?\n' + url;
     $('m2').textContent = (walkathon ? 'There’s still room in ' + name + ', and you can join the January race until the 17th.' : 'There’s still room in ' + name + '.') +
       ' You don’t need to be fast. Walking to the store counts.\n' + url;
+    $('m4').textContent = 'Welcome to ' + name + '! Two quick things. Open Wabbi and check your steps are showing. If they say 0, go to your iPhone’s Settings, then Health, Data Access & Devices, Wabbi, and turn on Steps. Then say hi here and tell us where you usually walk.';
     $('m3').textContent = 'Walk with ' + name + (walkathon ? ' this January' : '') + '\n\nWe’re adding up our steps as a group' +
       (walkathon ? ' from January 1 to 31, against other clubs our size' : '') +
       '. It runs on Wabbi, a free iPhone app where you hatch a little pet and keep it happy by walking. Your phone counts your steps, so there’s nothing to write down.\n\nJoin here' +
