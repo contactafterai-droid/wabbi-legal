@@ -24,9 +24,10 @@
 <link rel="stylesheet" href="/guides/guide.css">
 <style>
 label { display: block; font-weight: 700; color: var(--ink); margin: 18px 0 6px; }
-input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: 500 18px/1.2 Inter, -apple-system, system-ui, sans-serif; }
+input, textarea { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: 500 18px/1.2 Inter, -apple-system, system-ui, sans-serif; }
+textarea { display: block; padding: 14px 16px; line-height: 1.4; resize: vertical; }
 #go { margin-top: 20px; }
-#err { margin: 14px 0 0; font-weight: 700; color: #9C3B1F; }
+#err, #werr { margin: 14px 0 0; font-weight: 700; color: #9C3B1F; }
 .out { display: grid; gap: 28px; }
 .out img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
 .out .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -93,8 +94,20 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     <div class="box"><pre id="m4"></pre><button type="button" class="quiet" data-copy="m4">Copy</button></div>
     <h3>Midweek</h3>
     <div class="box"><pre id="m5">Anyone up for a walk this week? I’m going [day] at [time], from [place]. Twenty minutes, nobody gets left behind. If you can’t make it, send us a photo from yours.</pre><button type="button" class="quiet" data-copy="m5">Copy</button></div>
-    <h3>Every Sunday</h3>
-    <div class="box"><pre id="m6">We walked [total] steps together this week. Best moment? Mine was [something you saw]. New week starts tomorrow, so bring a friend if you’ve got one.</pre><button type="button" class="quiet" data-copy="m6">Copy</button></div>
+    <h3>Every Saturday night</h3>
+    <div class="box"><pre id="m6">We walked [total] steps together this week. Best moment? Mine was [something you saw]. A new week starts tomorrow, so bring a friend if you’ve got one.</pre><button type="button" class="quiet" data-copy="m6">Copy</button></div>
+    <form class="box" id="wf" novalidate>
+      <label for="total" style="margin-top:0">Everyone’s steps this week</label>
+      <textarea id="total" rows="3" autocomplete="off" maxlength="6000" placeholder="48,200 31,950 12,400"></textarea>
+      <p class="small" style="margin:8px 0 0">In Wabbi, open your club and find This week. Type each number with a space between them, and we’ll add them up. If you already have the total, type just that. Weeks run Sunday to Saturday.</p>
+      <p id="werr" role="alert" hidden></p>
+      <button id="wgo" style="margin-top:20px">Make this week’s picture</button>
+      <div id="week" hidden style="margin-top:22px">
+        <img id="wpic" alt="" style="width:100%;height:auto;border-radius:18px;border:1px solid var(--line)">
+        <p class="small" style="margin:10px 0 14px">People outside the club can scan it to join.</p>
+        <button type="button" id="save3">Send the picture</button>
+      </div>
+    </form>
     <p class="small">Fill in the [brackets] before you send. Share the club’s total, not a list of who walked least.</p>
   </section>
 
@@ -123,6 +136,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
   var touch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (touch) { $('print').textContent = 'Print the poster'; $('how').hidden = false; }
 
+  var made; // the club on screen: { club, name, art }
   // Takes a whole pasted message, a link, or a bare code.
   function read(text) {
     var m = /[?&]c=([0-9A-Za-z]{8})(?![0-9A-Za-z])/.exec(text), u = /[?&]u=([A-Za-z0-9_]{3,20})(?![A-Za-z0-9_])/.exec(text);
@@ -151,18 +165,24 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     return { lines: lines, size: size };
   }
 
-  function draw(W, H, bg, club, name, art, printed) {
+  // With `total`, the headline is the club's steps for the week instead of the invitation.
+  function draw(W, H, bg, club, name, art, printed, total) {
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), k = W / 1080, y = 0;
     c.fillStyle = bg; c.fillRect(0, 0, W, H);
     c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     function text(s, size, weight) { c.font = weight + ' ' + size * k + 'px Inter'; c.fillText(s, W / 2, y); }
     if ('letterSpacing' in c) c.letterSpacing = '-0.02em';
-    y = 92 * k; text(walkathon ? 'January Walk-a-thon, Jan 1 to 31' : 'A walking club on Wabbi', 42, 700);
-    var h = fit(c, name, W - 110 * k, 124 * k, 2);
-    c.font = '800 ' + h.size + 'px Inter'; y += 34 * k;
-    h.lines.unshift('Walk with');
+    y = 92 * k; if (!total) text(walkathon ? 'January Walk-a-thon, Jan 1 to 31' : 'A walking club on Wabbi', 42, 700);
+    var h = total ? fit(c, name, W - 110 * k, 72 * k, 2) : fit(c, name, W - 110 * k, 124 * k, 2);
+    c.font = '800 ' + h.size + 'px Inter'; y += (total ? -10 : 34) * k;
+    if (!total) h.lines.unshift('Walk with');
     h.lines.forEach(function (l) { y += h.size * 1.02; c.fillText(l, W / 2, y); });
+    if (total) {
+      var big = fit(c, total, W - 110 * k, 200 * k, 1).size;
+      y += big; c.font = '800 ' + big + 'px Inter'; c.fillText(total, W / 2, y);
+      y += big * .14 + 66 * k; text('steps together this week', 52, 700);
+    }
     // Whatever is left between the headline and the footer lines is split between the QR card and the wabbis.
     var foot = 176 * k, top = y + 50 * k, room = H - foot - top;
     var pets = Math.min(room * .34, 330 * k), card = Math.min(room - pets + 26 * k, 600 * k);
@@ -178,7 +198,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     var py = top + card + 14 * k, wide = art.map(function (a) { return a.width / a.height * pets; }), sum = wide.reduce(function (a, b) { return a + b; }, 0), sp = Math.min(26 * k, (W - 60 * k - sum) / (art.length - 1)), px = (W - sum - sp * (art.length - 1)) / 2;
     art.forEach(function (a, i) { c.drawImage(a, px, py, wide[i], pets); px += wide[i] + sp; });
     c.fillStyle = INK;
-    y = H - 84 * k; text(printed ? 'Scan to get Wabbi, free on iPhone.' : 'Scan it, or ask me for the link.', 50, 800);
+    y = H - 84 * k; text(total ? 'Want in? Scan to walk with us.' : printed ? 'Scan to get Wabbi, free on iPhone.' : 'Scan it, or ask me for the link.', 50, 800);
     y = H - 34 * k; text('Have Wabbi? Clubs, Join with a code: ' + club.code, 32, 600);
     return new Promise(function (ok) {
       cv.toBlob(function (png) {
@@ -255,6 +275,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
     $('go').disabled = true;
     Promise.all([Promise.all(['zebra', 'tiger', 'walker', 'polka'].map(function (n) { return load('/home/' + n + '.webp'); })), document.fonts.load('800 60px Inter'), document.fonts.load('700 42px Inter')])
       .then(function (r) {
+        made = { club: club, name: name, art: r[0] }; $('week').hidden = true;
         return Promise.all([draw(1700, 2200, '#F5CDA3', club, name, r[0], true), draw(1080, 1350, '#B7D3A9', club, name, r[0], false)]);
       })
       .then(function (b) {
@@ -268,6 +289,17 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
       .catch(function () { fail('The poster didn’t load. Check your connection and try again.', 'link'); })
       .then(function () { $('go').disabled = false; });
   });
+  $('wf').addEventListener('submit', function (e) {
+    e.preventDefault(); $('werr').hidden = true;
+    var each = $('total').value.split(/[\s+]+/).filter(Boolean), n = 0;
+    var good = each.every(function (t) { n += Number(t.replace(/,/g, '')); return /^(\d{1,9}|\d{1,3}(,\d{3}){1,2})$/.test(t); });
+    if (!good || n < 1 || n > 999999999) { $('week').hidden = true; $('werr').textContent = 'Type just numbers with a space between them, like 48,200 31,950.'; $('werr').hidden = false; $('total').focus(); return; }
+    var steps = n.toLocaleString('en-US');
+    draw(1080, 1350, '#F5CDA3', made.club, made.name, made.art, false, steps).then(function (b) {
+      show('wpic', b.png, 'club-week.png', made.name + ' walked ' + steps + ' steps together this week');
+      $('week').hidden = false; $('total').blur();
+    });
+  });
   // A link can bring the club with it: /walk/poster/#c=<code>&n=<name>. After the # it never reaches a server.
   var given = new URLSearchParams(location.hash.slice(1));
   if (given.get('c')) {
@@ -276,6 +308,7 @@ input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--
   }
   $('save1').addEventListener('click', function () { hand('poster'); });
   $('save2').addEventListener('click', function () { hand('pic'); });
+  $('save3').addEventListener('click', function () { hand('wpic'); });
   $('print').addEventListener('click', function () {
     if (touch) hand('poster', sheet); else $('sheet').decode().then(function () { window.print(); }, function () { window.print(); });
   });
