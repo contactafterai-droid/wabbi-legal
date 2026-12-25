@@ -21,7 +21,8 @@
 
   ⚠️ NO TRACKING. No analytics, no cookies, no fonts from a CDN, no pixels, no
   third-party requests of any kind. The only things it loads are this site's own
-  font and three wabbi pictures from /home/, and it works without them.
+  font, three wabbi pictures from /home/, and /scan.js with its QR maker (it shows
+  computers a code to scan). The page works without them.
   (invite/share.jpg is fetched only by link-preview bots, never by the page.)
 
   "OPEN MY INVITE" (Dec 24, 2026). After installing, people had to find the
@@ -202,5 +203,7 @@
   }
 })();
 </script>
+<script src="/walk/poster/qrcode.js" defer></script>
+<script src="/scan.js" defer></script>
 </body>
 </html>
