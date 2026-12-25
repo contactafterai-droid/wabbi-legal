@@ -1,0 +1,154 @@
+[
+ {
+  "key": "threads-1",
+  "platform": "threads",
+  "when": "2026-12-26T11:30:00-06:00",
+  "text": "We're two people in Chicago making a free iPhone app where you hatch a pet and keep it happy by walking. This is its first January. What gets you out the door when it's freezing?",
+  "image": null
+ },
+ {
+  "key": "bluesky-1",
+  "platform": "bluesky",
+  "when": "2026-12-26T11:30:00-06:00",
+  "text": "We're two people in Chicago making a free iPhone app where you hatch a pet and keep it happy by walking. This is its first January. What gets you out the door when it's freezing?",
+  "image": null
+ },
+ {
+  "key": "threads-2",
+  "platform": "threads",
+  "when": "2026-12-27T11:30:00-06:00",
+  "text": "We made a free January walking calendar that starts from the steps you walk now, not 10,000. Put in your number and print it. No sign-up. https://wabbiapp.com/guides/january-walking-challenge/?from=threads",
+  "image": "1-january-calendar.png"
+ },
+ {
+  "key": "bluesky-2",
+  "platform": "bluesky",
+  "when": "2026-12-27T11:30:00-06:00",
+  "text": "We made a free January walking calendar that starts from the steps you walk now, not 10,000. Put in your number and print it. No sign-up. https://wabbiapp.com/guides/january-walking-challenge/?from=bsky",
+  "image": "1-january-calendar.png"
+ },
+ {
+  "key": "threads-3",
+  "platform": "threads",
+  "when": "2026-12-28T11:30:00-06:00",
+  "text": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day.",
+  "image": null
+ },
+ {
+  "key": "bluesky-3",
+  "platform": "bluesky",
+  "when": "2026-12-28T11:30:00-06:00",
+  "text": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day.",
+  "image": null
+ },
+ {
+  "key": "threads-4",
+  "platform": "threads",
+  "when": "2026-12-29T11:30:00-06:00",
+  "text": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you?",
+  "image": null
+ },
+ {
+  "key": "bluesky-4",
+  "platform": "bluesky",
+  "when": "2026-12-29T11:30:00-06:00",
+  "text": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you?",
+  "image": null
+ },
+ {
+  "key": "threads-5",
+  "platform": "threads",
+  "when": "2026-12-30T11:30:00-06:00",
+  "text": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/",
+  "image": null
+ },
+ {
+  "key": "bluesky-5",
+  "platform": "bluesky",
+  "when": "2026-12-30T11:30:00-06:00",
+  "text": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/",
+  "image": null
+ },
+ {
+  "key": "threads-6",
+  "platform": "threads",
+  "when": "2026-12-31T11:30:00-06:00",
+  "text": "What's your daily step goal for January? Any number counts, even 2,000.",
+  "image": null
+ },
+ {
+  "key": "bluesky-6",
+  "platform": "bluesky",
+  "when": "2026-12-31T11:30:00-06:00",
+  "text": "What's your daily step goal for January? Any number counts, even 2,000.",
+  "image": null
+ },
+ {
+  "key": "threads-7",
+  "platform": "threads",
+  "when": "2027-01-01T11:30:00-06:00",
+  "text": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/",
+  "image": null
+ },
+ {
+  "key": "bluesky-7",
+  "platform": "bluesky",
+  "when": "2027-01-01T11:30:00-06:00",
+  "text": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/",
+  "image": null
+ },
+ {
+  "key": "facebook-Dec28",
+  "platform": "facebook",
+  "when": "2026-12-28T12:00:00-06:00",
+  "text": "What's your step goal for January? If you walk 4,000 now, try adding 500 a day each week. Our free calendar does the math: https://wabbiapp.com/guides/january-walking-challenge/?from=fb",
+  "image": "4-pick-your-goal.png"
+ },
+ {
+  "key": "facebook-Jan1",
+  "platform": "facebook",
+  "when": "2027-01-01T12:00:00-06:00",
+  "text": "Our January Walk-a-thon starts today. Make a club with friends, coworkers or neighbors and race clubs your size. Three people is enough, and you can join until January 17. Free on iPhone: https://wabbiapp.com/walk/",
+  "image": null
+ },
+ {
+  "key": "pin-4",
+  "platform": "pinterest",
+  "board": "244883367177733187",
+  "when": "2026-12-27T12:10:00-06:00",
+  "title": "Pick your January step goal",
+  "text": "Start from what you walk now and add 500 steps a day each week. Free calendar to print.",
+  "link": "https://wabbiapp.com/guides/january-walking-challenge/?from=pin4",
+  "image": "4-pick-your-goal.png"
+ },
+ {
+  "key": "pin-5",
+  "platform": "pinterest",
+  "board": "244883367177733187",
+  "when": "2026-12-28T12:10:00-06:00",
+  "title": "How to run a walking challenge at work",
+  "text": "Five simple steps, fair rules and a message to copy. It's free and works with a shared spreadsheet.",
+  "link": "https://wabbiapp.com/guides/walking-challenge-for-groups/",
+  "image": "5-group-challenge.png"
+ },
+ {
+  "key": "pin-6",
+  "platform": "pinterest",
+  "board": "244883367177733187",
+  "when": "2026-12-29T12:10:00-06:00",
+  "title": "Tiny walks that add up",
+  "text": "Five small walks that fit a normal day. There's a free January walking calendar to print too.",
+  "link": "https://wabbiapp.com/guides/january-walking-challenge/?from=pin6",
+  "image": "6-tiny-walks.png"
+ },
+ {
+  "key": "pin-7",
+  "platform": "pinterest",
+  "board": "244883367177733187",
+  "when": "2026-12-30T12:10:00-06:00",
+  "title": "iPhone pets that run on your steps",
+  "text": "Four step pet apps compared by the people who make one of them, Wabbi. We say where the others beat ours.",
+  "link": "https://wabbiapp.com/guides/apps-like-finch/",
+  "image": "7-step-pets.png"
+ }
+]
