@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- "Your Year in Steps": works without the app, on any phone or computer. No tracking, no cookies, nothing loaded from another
+     site; the number typed is only used to draw the picture and is never saved or sent. App Store campaign: ct=year.
+     Distance: 2,250 steps a mile. A 2008 ACSM Health & Fitness Journal study counted 2,252 at a 20-minute mile.
+     Comparisons say "farther than", so each one starts a little above the real length: Grand Canyon 277 miles, the Camino from
+     France 480, the Rhine 766, Appalachian Trail 2,197, Great Barrier Reef 1,430, Pony Express 1,966, Route 66 2,448 (1926),
+     Pacific Crest Trail 2,650, Continental Divide Trail 3,100, US Route 20 3,365, around the Moon 6,786, through the Earth 7,918.
+     Every wabbi here must show clear eyes and a mouth. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Year in Steps: How Far Did You Walk in 2026? | Wabbi</title>
+<meta name="description" content="Type your average daily steps and see about how far you walked in 2026, with a picture to share. Free, no app and no sign-up.">
+<link rel="canonical" href="https://wabbiapp.com/year/">
+<link rel="icon" href="/home/icon.png">
+<link rel="apple-touch-icon" href="/home/icon.png">
+<meta name="theme-color" content="#F5CDA3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wabbi">
+<meta property="og:url" content="https://wabbiapp.com/year/">
+<meta property="og:title" content="How far did you walk in 2026?">
+<meta property="og:description" content="Type your daily steps and get a picture to share. No app needed.">
+<meta property="og:image" content="https://wabbiapp.com/year/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/guides/guide.css">
+<style>
+label { display: block; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.ask { display: flex; gap: 10px; }
+input { flex: 1; min-width: 0; min-height: 58px; padding: 0 16px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: 700 22px/1.2 Inter, -apple-system, system-ui, sans-serif; }
+#err { margin: 12px 0 0; font-weight: 700; color: #9C3B1F; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.pick button { min-height: 48px; padding: 0 18px; font-size: 17px; }
+#pic { width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 24px; border: 1px solid var(--line); -webkit-touch-callout: default; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 12px; }
+#hint { text-align: center; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/">wabbi</a>
+  <h1>How far did you walk in 2026?</h1>
+  <p class="lede">Type your daily steps and get a picture to share. No app needed.</p>
+  <div class="cast"><img src="/home/koi.webp" alt=""><img class="mid" src="/home/walker.webp" alt=""><img src="/home/tiger.webp" alt=""></div>
+</div></header>
+
+<main>
+  <form class="box" id="f" novalidate>
+    <label for="n">Your steps on an average day</label>
+    <div class="ask"><input id="n" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="6,200"><button>Show me</button></div>
+    <p id="err" role="alert" hidden></p>
+    <p style="margin:18px 0 0">Not sure? Pick the closest.</p>
+    <div class="pick">
+      <button type="button" class="quiet" data-n="3000">3,000</button><button type="button" class="quiet" data-n="5000">5,000</button><button type="button" class="quiet" data-n="7500">7,500</button><button type="button" class="quiet" data-n="10000">10,000</button><button type="button" class="quiet" data-n="15000">15,000</button>
+    </div>
+    <p class="small" style="margin-top:18px">On iPhone, open Health, find Steps and tap Y to see your average for the year.</p>
+  </form>
+
+  <section id="done" hidden>
+    <h2 id="ready" tabindex="-1">Your year in steps</h2>
+    <img id="pic" alt="">
+    <div class="row"><button type="button" id="share">Share it</button><button type="button" class="quiet" id="save">Save it</button><button type="button" class="quiet" id="next">Change the wabbi</button></div>
+    <p class="small" id="hint"></p>
+    <p class="small">This is an estimate. We count 2,250 steps as a mile, which fits a normal walking pace, over 365 days. Longer or shorter legs change it.</p>
+    <div class="box get">
+      <h2 style="margin-top:0;font-size:26px">Who’s that in your picture?</h2>
+      <p>A wabbi. It’s the pet in our free app: you hatch one and keep it happy by walking.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=year&amp;mt=8">Free on iPhone</a>
+    </div>
+  </section>
+  <p class="small" style="margin-top:28px">Your number stays on this page. We don’t save it.</p>
+</main>
+
+<footer><a href="/">Wabbi</a><a href="/walk/">January Walk-a-thon</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var INK = '#3D2E22', CAST = ['walker', 'tiger', 'koi', 'zebra', 'teal', 'polka'], BG = ['#F5CDA3', '#B7D3A9', '#BCD3EA', '#F3CF93', '#D3C4EA', '#F5CDA3'];
+  var FAR = [
+    [285, 'That’s farther than the Grand Canyon is long.'],
+    [500, 'That’s farther than the Camino, the famous walk across Spain.'],
+    [775, 'That’s farther than the Rhine flows, from the Alps to the sea.'],
+    [1110, 'That’s more than halfway along the Appalachian Trail.'],
+    [1450, 'That’s farther than the Great Barrier Reef is long.'],
+    [2000, 'That’s farther than the Pony Express route.'],
+    [2215, 'That’s farther than the whole Appalachian Trail.'],
+    [2460, 'That’s farther than all of old Route 66.'],
+    [2670, 'That’s farther than walking from Mexico to Canada.'],
+    [3120, 'That’s farther than the whole Continental Divide Trail.'],
+    [3500, 'That’s more than halfway around the Moon.'],
+    [6800, 'That’s farther than all the way around the Moon.'],
+    [7950, 'That’s farther than straight through the Earth.']
+  ];
+  var steps = 0, who = 0, file = null, turn = 0;
+  var touch = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  function load(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
+
+  function line(miles) {
+    if (miles < 285) return 'That’s ' + Math.floor(miles / 26.2) + ' marathons, one walk at a time.';
+    return FAR.filter(function (f) { return miles >= f[0]; }).pop()[1];
+  }
+
+  function draw() {
+    var mine = ++turn, name = CAST[who], miles = steps * 365 / 2250, far = Math.round(miles).toLocaleString('en-US');
+    return Promise.all([load('/home/' + name + '.webp'), document.fonts.load('800 60px Inter'), document.fonts.load('700 42px Inter')]).then(function (r) {
+      if (mine !== turn) return;
+      var W = 1080, H = 1350, cv = document.createElement('canvas'), c = cv.getContext('2d'), art = r[0];
+      cv.width = W; cv.height = H; c.fillStyle = BG[who]; c.fillRect(0, 0, W, H);
+      c.fillStyle = INK; c.textAlign = 'center';
+      if ('letterSpacing' in c) c.letterSpacing = '-0.03em';
+      c.font = '700 52px Inter'; c.fillText('In 2026 I walked about', W / 2, 130);
+      var size = 300; do { size -= 6; c.font = '800 ' + size + 'px Inter'; } while (c.measureText(far).width > W - 140);
+      c.fillText(far, W / 2, 130 + 40 + size * .78);
+      var y = 130 + 40 + size * .78 + (miles >= 999.5 ? 144 : 116); c.font = '800 92px Inter'; c.fillText('miles', W / 2, y);
+      c.font = '700 48px Inter'; y += 80;
+      // One line if it fits, otherwise two of about the same length.
+      var words = line(miles).split(' '), rows = [words.join(' ')], best = 1e9;
+      if (c.measureText(rows[0]).width > W - 160) words.forEach(function (w, i) {
+        var a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), wide = Math.max(c.measureText(a).width, c.measureText(b).width);
+        if (i && wide < best) { best = wide; rows = [a, b]; }
+      });
+      rows.forEach(function (t) { c.fillText(t, W / 2, y); y += 60; });
+      var foot = H - 128, h = Math.min(foot - y - 4, 520), w = art.width / art.height * h;
+      c.drawImage(art, (W - w) / 2, foot - h, w, h);
+      c.font = '800 46px Inter'; c.fillText('Yours? wabbiapp.com/year', W / 2, H - 66);
+      c.font = '600 27px Inter'; if ('letterSpacing' in c) c.letterSpacing = '0em';
+      c.fillText('Estimated from ' + steps.toLocaleString('en-US') + ' steps a day', W / 2, H - 24);
+      // A data: picture, because the browsers inside TikTok and Instagram can only save one of those with a long press.
+      $('pic').src = cv.toDataURL('image/png');
+      $('pic').alt = 'In 2026 I walked about ' + far + ' miles. ' + line(miles);
+      return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }).then(function (b) {
+        if (mine !== turn) return;
+        file = new File([b], 'my-year-in-steps.png', { type: 'image/png' });
+        var can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+        $('share').hidden = !can; $('save').hidden = touch;
+        $('hint').textContent = !touch ? '' : can ? 'To keep it, tap Share it, then Save Image. Or press and hold the picture.' : 'Press and hold the picture to save or share it.';
+        $('hint').hidden = !touch;
+      });
+    });
+  }
+
+  function go(n) {
+    steps = n; $('err').hidden = true; $('n').value = n.toLocaleString('en-US'); $('n').blur();
+    draw().then(function () { $('done').hidden = false; $('ready').focus({ preventScroll: true }); $('done').scrollIntoView({ behavior: 'smooth' }); }, fail);
+  }
+  function fail() { say('The picture didn’t load. Check your connection and try again.'); }
+  function say(t) { $('err').textContent = t; $('err').hidden = false; }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('n').value.replace(/[\s,.]/g, ''), n = Number(t);
+    if (!/^\d+$/.test(t) || n < 500 || n > 60000) { say('Type a number from 500 to 60,000.'); $('n').focus(); return; }
+    go(n);
+  });
+  document.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { go(Number(b.getAttribute('data-n'))); }); });
+  $('next').addEventListener('click', function () { who = (who + 1) % CAST.length; draw().catch(fail); });
+  $('share').addEventListener('click', function () { navigator.share({ files: [file] }).catch(function () {}); });
+  $('save').addEventListener('click', function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+<script src="/walk/poster/qrcode.js" defer></script>
+<script src="/scan.js" defer></script>
+</body>
+</html>
