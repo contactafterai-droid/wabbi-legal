@@ -1,4 +1,4 @@
-// wabbiapp.com short links (/yt, /fb, /ig, /th, /tt, /x, /pin, /snap, /bsky).
+// wabbiapp.com short links (/threads, /yt, /fb, /ig, /th, /tt, /x, /pin, /snap, /bsky).
 // THE ONE PLACE TO EDIT: set PT to the App Store provider token (the pt= value from
 // App Store Connect → App Analytics → Campaigns). Set 2026-12-16 (founder).
 var WABBI_PT = "128939910";
