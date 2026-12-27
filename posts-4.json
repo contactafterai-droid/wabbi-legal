@@ -1,0 +1,142 @@
+[
+ {
+  "platform": "threads",
+  "when": "2026-12-29T08:00:00-06:00",
+  "text": "Who decides how long the walk is at your place, you or the dog?",
+  "topic": "dogs",
+  "image": "DOG1"
+ },
+ {
+  "platform": "threads",
+  "when": "2026-12-30T08:00:00-06:00",
+  "text": "What do you listen to on a walk: music, a podcast, or nothing at all?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2026-12-30T19:00:00-06:00",
+  "text": "We're a husband-and-wife team in Chicago, making a walking game with a pet that's happy when you walk. This is one of our wabbis. What would you name it?",
+  "topic": "indiegame",
+  "image": "wabbi-tiger.png"
+ },
+ {
+  "platform": "threads",
+  "when": "2026-12-31T08:00:00-06:00",
+  "text": "What's one place you walked to this year that you used to drive to?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-01T08:00:00-06:00",
+  "text": "First walk of 2027: where are you going?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-01T19:00:00-06:00",
+  "text": "Did you get a walk in on day one? To the mailbox and back counts.",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-02T08:00:00-06:00",
+  "text": "Does your dog know the word walk, or do you have to spell it?",
+  "topic": "dogs",
+  "image": "DOG2"
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-02T19:00:00-06:00",
+  "text": "Would you rather walk 30 minutes once, or 10 minutes three times?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-03T08:00:00-06:00",
+  "text": "What's the best walk in your city? We're in Chicago and always looking for a new one.",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-03T12:00:00-06:00",
+  "text": "Another wabbi from the walking game we make. Which three words describe it?",
+  "topic": "indiegame",
+  "image": "wabbi-koi.png"
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-03T19:00:00-06:00",
+  "text": "Want to walk more in January, but nobody to do it with? We made an open club in our walking app for people who don't know anyone there yet. Just for fun, no prizes. Free on iPhone: https://wabbiapp.com/invite/?c=2S90F40B",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-04T08:00:00-06:00",
+  "text": "How do you walk when it's freezing out: hallways, the mall, or straight into the wind?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "threads",
+  "when": "2027-01-04T19:00:00-06:00",
+  "text": "What gets you out the door on a day you don't feel like walking?",
+  "topic": "walking",
+  "image": null
+ },
+ {
+  "platform": "x",
+  "when": "2026-12-29T12:30:00-06:00",
+  "text": "10,000 steps a day for a year is about 1,622 miles. That's farther than the Great Barrier Reef is long. How many do you walk?",
+  "topic": null,
+  "image": "year-10000.png"
+ },
+ {
+  "platform": "x",
+  "when": "2026-12-30T12:30:00-06:00",
+  "text": "We're a husband-and-wife team in Chicago, making a walking game with a pet that's happy when you walk. This is one of our wabbis. What would you name it?",
+  "topic": null,
+  "image": "wabbi-tiger.png"
+ },
+ {
+  "platform": "x",
+  "when": "2026-12-31T12:30:00-06:00",
+  "text": "How far did you walk in 2026? Take your average daily steps, times 365, divided by 2,250. That's roughly your miles.",
+  "topic": null,
+  "image": "year-share.jpg"
+ },
+ {
+  "platform": "x",
+  "when": "2027-01-01T12:30:00-06:00",
+  "text": "First walk of 2027: where are you going?",
+  "topic": null,
+  "image": null
+ },
+ {
+  "platform": "x",
+  "when": "2027-01-02T12:30:00-06:00",
+  "text": "Does your dog know the word walk, or do you have to spell it?",
+  "topic": null,
+  "image": "DOG2"
+ },
+ {
+  "platform": "x",
+  "when": "2027-01-03T12:30:00-06:00",
+  "text": "Another wabbi from the walking game we make. Which three words describe it?",
+  "topic": null,
+  "image": "wabbi-koi.png"
+ },
+ {
+  "platform": "x",
+  "when": "2027-01-04T12:30:00-06:00",
+  "text": "How do you walk when it's freezing out: hallways, the mall, or straight into the wind?",
+  "topic": null,
+  "image": null
+ }
+]
