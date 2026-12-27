@@ -1,0 +1,251 @@
+{
+ "create": [
+  {
+   "key": "year1-threads",
+   "platform": "threads",
+   "when": "2026-12-29T17:00:00-06:00",
+   "text": "10,000 steps a day for a year is about 1,622 miles. That's farther than the Great Barrier Reef is long. We made a free page that turns your own daily steps into a picture like this: https://wabbiapp.com/year/ #walking",
+   "image": "year-10000.png"
+  },
+  {
+   "key": "year2-threads",
+   "platform": "threads",
+   "when": "2026-12-31T17:00:00-06:00",
+   "text": "How far did you walk in 2026? Type your average daily steps and see. It's free, with no app and no sign-up: https://wabbiapp.com/year/ #walking",
+   "image": "year-share.jpg"
+  },
+  {
+   "key": "year1-bluesky",
+   "platform": "bluesky",
+   "when": "2026-12-29T17:00:00-06:00",
+   "text": "10,000 steps a day for a year is about 1,622 miles. That's farther than the Great Barrier Reef is long. We made a free page that turns your own daily steps into a picture like this: https://wabbiapp.com/year/ #walking",
+   "image": "year-10000.png"
+  },
+  {
+   "key": "year2-bluesky",
+   "platform": "bluesky",
+   "when": "2026-12-31T17:00:00-06:00",
+   "text": "How far did you walk in 2026? Type your average daily steps and see. It's free, with no app and no sign-up: https://wabbiapp.com/year/ #walking",
+   "image": "year-share.jpg"
+  },
+  {
+   "key": "year1-x",
+   "platform": "x",
+   "when": "2026-12-29T17:00:00-06:00",
+   "text": "10,000 steps a day for a year is about 1,622 miles. That's farther than the Great Barrier Reef is long. We made a free page that turns your own daily steps into a picture like this: https://wabbiapp.com/year/ #walking",
+   "image": "year-10000.png"
+  },
+  {
+   "key": "year2-x",
+   "platform": "x",
+   "when": "2026-12-31T17:00:00-06:00",
+   "text": "How far did you walk in 2026? Type your average daily steps and see. It's free, with no app and no sign-up: https://wabbiapp.com/year/ #walking",
+   "image": "year-share.jpg"
+  },
+  {
+   "key": "year1-facebook",
+   "platform": "facebook",
+   "when": "2026-12-30T12:00:00-06:00",
+   "text": "10,000 steps a day for a year is about 1,622 miles. That's farther than the Great Barrier Reef is long. We made a free page that turns your own daily steps into a picture like this: https://wabbiapp.com/year/",
+   "image": "year-10000.png"
+  },
+  {
+   "key": "threads-8",
+   "platform": "threads",
+   "when": "2027-01-02T11:30:00-06:00",
+   "text": "Day 2 of January. If yesterday's walk was short or didn't happen, today still counts. What's your easiest walk of the week? #walking",
+   "image": null
+  },
+  {
+   "key": "bluesky-8",
+   "platform": "bluesky",
+   "when": "2027-01-02T11:30:00-06:00",
+   "text": "Day 2 of January. If yesterday's walk was short or didn't happen, today still counts. What's your easiest walk of the week? #walking",
+   "image": null
+  },
+  {
+   "key": "threads-9",
+   "platform": "threads",
+   "when": "2027-01-04T11:30:00-06:00",
+   "text": "Back to work today? A 10-minute walk at lunch is about 1,000 steps. Who would you ask to go with you? #walking",
+   "image": null
+  },
+  {
+   "key": "bluesky-9",
+   "platform": "bluesky",
+   "when": "2027-01-04T11:30:00-06:00",
+   "text": "Back to work today? A 10-minute walk at lunch is about 1,000 steps. Who would you ask to go with you? #walking",
+   "image": null
+  },
+  {
+   "key": "threads-10",
+   "platform": "threads",
+   "when": "2027-01-06T11:30:00-06:00",
+   "text": "You don't need a big group for a walking challenge. Our January Walk-a-thon puts clubs of 3 to 9 people in their own race. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking",
+   "image": "walk-share.jpg"
+  },
+  {
+   "key": "bluesky-10",
+   "platform": "bluesky",
+   "when": "2027-01-06T11:30:00-06:00",
+   "text": "You don't need a big group for a walking challenge. Our January Walk-a-thon puts clubs of 3 to 9 people in their own race. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking #indiegame #indiedev",
+   "image": "walk-share.jpg"
+  },
+  {
+   "key": "threads-11",
+   "platform": "threads",
+   "when": "2027-01-08T11:30:00-06:00",
+   "text": "Some January days the couch wins. A walk to the corner and back still counts. What's your smallest walk? #walking",
+   "image": null
+  },
+  {
+   "key": "bluesky-11",
+   "platform": "bluesky",
+   "when": "2027-01-08T11:30:00-06:00",
+   "text": "Some January days the couch wins. A walk to the corner and back still counts. What's your smallest walk? #walking",
+   "image": null
+  },
+  {
+   "key": "threads-12",
+   "platform": "threads",
+   "when": "2027-01-10T11:30:00-06:00",
+   "text": "Our free walking calendar makes every Sunday an easy day. If last week felt hard, just repeat it. https://wabbiapp.com/guides/january-walking-challenge/?from=threads #walking",
+   "image": "1-january-calendar.png"
+  },
+  {
+   "key": "bluesky-12",
+   "platform": "bluesky",
+   "when": "2027-01-10T11:30:00-06:00",
+   "text": "Our free walking calendar makes every Sunday an easy day. If last week felt hard, just repeat it. https://wabbiapp.com/guides/january-walking-challenge/?from=bsky #walking",
+   "image": "1-january-calendar.png"
+  },
+  {
+   "key": "threads-13",
+   "platform": "threads",
+   "when": "2027-01-12T11:30:00-06:00",
+   "text": "In our January Walk-a-thon, one marathoner can't win it for a club. We count up to 30,000 steps a day per person, so it takes everyone. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking",
+   "image": null
+  },
+  {
+   "key": "bluesky-13",
+   "platform": "bluesky",
+   "when": "2027-01-12T11:30:00-06:00",
+   "text": "In our January Walk-a-thon, one marathoner can't win it for a club. We count up to 30,000 steps a day per person, so it takes everyone. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking #indiegame #indiedev",
+   "image": null
+  },
+  {
+   "key": "threads-14",
+   "platform": "threads",
+   "when": "2027-01-14T11:30:00-06:00",
+   "text": "Join a club, walk 1,000 steps on 10 days before January ends, and you win an egg in our Walk-a-thon, even if your club comes last. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking",
+   "image": null
+  },
+  {
+   "key": "bluesky-14",
+   "platform": "bluesky",
+   "when": "2027-01-14T11:30:00-06:00",
+   "text": "Join a club, walk 1,000 steps on 10 days before January ends, and you win an egg in our Walk-a-thon, even if your club comes last. Join by January 17, free on iPhone: https://wabbiapp.com/walk/ #walking #indiegame #indiedev",
+   "image": null
+  },
+  {
+   "key": "threads-15",
+   "platform": "threads",
+   "when": "2027-01-17T11:30:00-06:00",
+   "text": "Last day to join our January Walk-a-thon. Three people make a club, so text two friends. Free on iPhone: https://wabbiapp.com/walk/ #walking",
+   "image": "walk-share.jpg"
+  },
+  {
+   "key": "bluesky-15",
+   "platform": "bluesky",
+   "when": "2027-01-17T11:30:00-06:00",
+   "text": "Last day to join our January Walk-a-thon. Three people make a club, so text two friends. Free on iPhone: https://wabbiapp.com/walk/ #walking #indiegame #indiedev",
+   "image": "walk-share.jpg"
+  },
+  {
+   "key": "facebook-2027-01-06",
+   "platform": "facebook",
+   "when": "2027-01-06T12:00:00-06:00",
+   "text": "Walking is easier with company. Start a club with two friends, and your steps add up together against clubs your size. Join by January 17, free on iPhone: https://wabbiapp.com/walk/",
+   "image": "walk-share.jpg"
+  },
+  {
+   "key": "facebook-2027-01-15",
+   "platform": "facebook",
+   "when": "2027-01-15T12:00:00-06:00",
+   "text": "Three days left to join our January Walk-a-thon, today included. Three people make a club. Free on iPhone: https://wabbiapp.com/walk/",
+   "image": null
+  }
+ ],
+ "edit": [
+  {
+   "key": "threads-3",
+   "platform": "threads",
+   "when": "2026-12-28T11:30:00-06:00",
+   "old": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day.",
+   "text": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day. #walking"
+  },
+  {
+   "key": "bluesky-3",
+   "platform": "bluesky",
+   "when": "2026-12-28T11:30:00-06:00",
+   "old": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day.",
+   "text": "10,000 steps is a tough first goal if you walk 4,000 now. Try adding 500 a day each week instead. By the end of January that's 2,000 more a day. #walking"
+  },
+  {
+   "key": "threads-4",
+   "platform": "threads",
+   "when": "2026-12-29T11:30:00-06:00",
+   "old": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you?",
+   "text": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you? #walking"
+  },
+  {
+   "key": "bluesky-4",
+   "platform": "bluesky",
+   "when": "2026-12-29T11:30:00-06:00",
+   "old": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you?",
+   "text": "Miss a day in our walking app and nothing bad happens to your pet. You earn a little less, and it's still there tomorrow. Would you rather have an app that's gentle, or one that's strict with you? #walking"
+  },
+  {
+   "key": "threads-5",
+   "platform": "threads",
+   "when": "2026-12-30T11:30:00-06:00",
+   "old": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/",
+   "text": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/ #indiegame"
+  },
+  {
+   "key": "bluesky-5",
+   "platform": "bluesky",
+   "when": "2026-12-30T11:30:00-06:00",
+   "old": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/",
+   "text": "We make a step pet app, and we wrote a page on step pets that says where the others beat ours. The big one: we don't have an Apple Watch app yet. https://wabbiapp.com/guides/apps-like-finch/ #indiegame #indiedev"
+  },
+  {
+   "key": "threads-6",
+   "platform": "threads",
+   "when": "2026-12-31T11:30:00-06:00",
+   "old": "What's your daily step goal for January? Any number counts, even 2,000.",
+   "text": "What's your daily step goal for January? Any number counts, even 2,000. #walking"
+  },
+  {
+   "key": "bluesky-6",
+   "platform": "bluesky",
+   "when": "2026-12-31T11:30:00-06:00",
+   "old": "What's your daily step goal for January? Any number counts, even 2,000.",
+   "text": "What's your daily step goal for January? Any number counts, even 2,000. #walking"
+  },
+  {
+   "key": "threads-7",
+   "platform": "threads",
+   "when": "2027-01-01T11:30:00-06:00",
+   "old": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/",
+   "text": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/ #walking"
+  },
+  {
+   "key": "bluesky-7",
+   "platform": "bluesky",
+   "when": "2027-01-01T11:30:00-06:00",
+   "old": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/",
+   "text": "Our January Walk-a-thon starts today. Clubs race clubs their own size, and three people is enough for a club. You can join until January 17. Free on iPhone: https://wabbiapp.com/walk/ #walking #indiegame #indiedev"
+  }
+ ]
+}
