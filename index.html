@@ -4,7 +4,7 @@
   No tracking, no cookies, nothing loaded from another site.
   Keep the p:domain_verify line: Pinterest uses it to confirm the domain.
   The App Store links carry Apple's campaign fields (ct=home, ct=home_qr), like /go.js and /invite/.
-  The clubs section names the January Walk-a-thon only through Jan 17, 2027, the last day to join.
+  The January Walk-a-thon leads the pictures through Jan 17, 2027, the last day to join; the script then turns it back into the general club part.
 -->
 <html lang="en">
 <head>
@@ -82,6 +82,8 @@ p { margin: 0; text-wrap: pretty; }
 .clubs .stand { position: relative; margin-top: 33%; }
 .clubs .pic .pod { width: 100%; height: auto; }
 .clubs .pic .on { position: absolute; width: 25%; height: auto; }
+.more { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none; }
+.more:active { transform: scale(.98); }
 .hatch .pic img, .walk .pic img { width: 100%; height: auto; }
 
 .end { text-align: center; padding: 72px 24px 0; }
@@ -143,6 +145,20 @@ footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
 </header>
 
 <main class="tiles">
+  <section class="tile clubs">
+    <div>
+      <h2 id="club-title">The January Walk-a-thon.</h2>
+      <p id="club-text">Clubs race against clubs their size, Jan 1 to 31. Start one with your friends, your gym or your building. Three people is enough. Join by Jan 17.</p>
+      <a class="more" id="club-link" href="/walk/">See how to join</a>
+    </div>
+    <div class="pic"><div class="stand">
+      <img class="on" style="left:4%;bottom:68%" src="/home/polka.webp" alt="" loading="lazy">
+      <img class="on" style="left:37.5%;bottom:98%" src="/home/bee.webp" alt="" loading="lazy">
+      <img class="on" style="left:71%;bottom:49%" src="/home/zebra.webp" alt="" loading="lazy">
+      <img class="pod" src="/home/podium.webp" alt="Three wabbis on a winners' podium" loading="lazy">
+    </div></div>
+  </section>
+
   <section class="tile hatch">
     <div>
       <h2>Who’s in the egg?</h2>
@@ -166,19 +182,6 @@ footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
     </div>
     <div class="pic"><img src="/home/room.webp" alt="A bedroom with a bed, desk, rug and basketball hoop" loading="lazy"><img class="me" src="/home/teal.webp" alt="" loading="lazy"></div>
   </section>
-
-  <section class="tile clubs">
-    <div>
-      <h2 id="club-title">Walk with a club.</h2>
-      <p id="club-text">Start one with your friends, your gym or your building, and add up your steps together.</p>
-    </div>
-    <div class="pic"><div class="stand">
-      <img class="on" style="left:4%;bottom:68%" src="/home/polka.webp" alt="" loading="lazy">
-      <img class="on" style="left:37.5%;bottom:98%" src="/home/bee.webp" alt="" loading="lazy">
-      <img class="on" style="left:71%;bottom:49%" src="/home/zebra.webp" alt="" loading="lazy">
-      <img class="pod" src="/home/podium.webp" alt="Three wabbis on a winners' podium" loading="lazy">
-    </div></div>
-  </section>
 </main>
 
 <div class="end">
@@ -193,10 +196,13 @@ footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
 
 <script>
 (function () {
-  // Name the January Walk-a-thon only while people can still join it (through Jan 17, on the visitor's clock).
-  if (new Date() < new Date(2027, 0, 18)) {
-    document.getElementById('club-title').textContent = 'The January Walk-a-thon.';
-    document.getElementById('club-text').textContent = 'Clubs race against clubs their size, Jan 1 to 31. Start one with your friends, your gym or your building. Join by Jan 17.';
+  // The January Walk-a-thon leads the page while people can still join (through Jan 17, on the visitor's clock).
+  // From Jan 18 this turns back into the general club picture, last in the list.
+  if (new Date() >= new Date(2027, 0, 18)) {
+    document.getElementById('club-title').textContent = 'Walk with a club.';
+    document.getElementById('club-text').textContent = 'Start one with your friends, your gym or your building, and add up your steps together.';
+    document.getElementById('club-link').remove();
+    document.querySelector('.tiles').appendChild(document.querySelector('.clubs'));
   }
   // Tap a wabbi and it hops.
   document.querySelectorAll('.w').forEach(function (b) {
