@@ -19,5 +19,9 @@ var WABBI_PT = "128939910";
     }
   } catch (e) {}
   document.addEventListener("DOMContentLoaded", function () { var a = document.getElementById("go"); if (a) a.href = url; });
-  location.replace(url);
+  // On a computer nobody can install Wabbi, and the App Store page there has no way to pass it to a phone. So send computers to
+  // our home page, whose code to scan opens this same short link on the iPhone (/?from=bsky -> /bsky/?from=qr). Phones and tablets go on as before.
+  var ua = navigator.userAgent, slug = location.pathname.split("/")[1];
+  var computer = !/iPhone|iPad|iPod|Android|Mobile/.test(ua) && !(/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  location.replace(computer && /^[a-z]{1,10}$/.test(slug) ? "/?from=" + slug : url);
 })();

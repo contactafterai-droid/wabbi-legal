@@ -204,6 +204,18 @@ footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
     document.getElementById('club-link').remove();
     document.querySelector('.tiles').appendChild(document.querySelector('.clubs'));
   }
+  // Sent here by a short link opened on a computer (go.js): the code to scan opens that same short link on the iPhone,
+  // so the App Store and our own count still know which account it came from. Without it the usual code stays.
+  var from = new URLSearchParams(location.search).get('from');
+  if (/^(bsky|fb|ig|pin|snap|th|threads|tt|x|yt)$/.test(from || '')) {
+    var lib = document.createElement('script');
+    lib.src = '/walk/poster/qrcode.js';
+    lib.onload = function () {
+      var q = qrcode(0, 'M'); q.addData('https://wabbiapp.com/' + from + '/?from=qr'); q.make();
+      document.querySelector('.scan img').src = 'data:image/svg+xml,' + encodeURIComponent(q.createSvgTag({ cellSize: 4, margin: 0 }).replace(/fill="black"/g, 'fill="#3d2e22"').replace(/fill="white"/g, 'fill="none"'));
+    };
+    document.head.appendChild(lib);
+  }
   // Tap a wabbi and it hops.
   document.querySelectorAll('.w').forEach(function (b) {
     b.addEventListener('click', function () { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); });
