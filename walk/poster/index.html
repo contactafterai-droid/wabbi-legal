@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Makes a club's own poster and picture in the browser. No tracking, no cookies, nothing loaded from another site,
+<!-- Makes a club's own poster and picture in the browser. No cookies, no outside trackers; /count.js counts opens and App Store taps, nothing about the person, nothing loaded from another site,
      and nothing typed here leaves the phone. Typed values are only drawn on a canvas or set with textContent.
      The code rule must match /invite/ and the app: [0-9A-HJKMNP-TV-Z]{8}; usernames [A-Za-z0-9_]{3,20}.
      The QR opens the club's own /invite/ link, so App Store installs count as ct=club-<code>.
@@ -314,5 +314,6 @@ textarea { display: block; padding: 14px 16px; line-height: 1.4; resize: vertica
   });
 })();
 </script>
+<script src="/count.js" data-view defer></script>
 </body>
 </html>
