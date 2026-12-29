@@ -164,6 +164,9 @@
   // not ours to print to anyone who guesses a URL. So `?c=` never shows the
   // club's name or the code: the app reads the code from the link itself. Do
   // not "improve" this by fetching the name.
+  // The one exception (Dec 29, 2026): our own South Loop building clubs. Their names and codes are already public on
+  // /walk/<building>/, so a neighbor who taps the link in a resident email sees their building's name. Nothing is looked
+  // up. Never add a club here unless this site already publishes its name and code.
   var club = (params.get('c') || '').toUpperCase();
   if (/^[0-9A-HJKMNP-TV-Z]{8}$/.test(club)) {
     // App Store campaign: ct=club-<code>, lowercased; the regex above guarantees
@@ -174,12 +177,41 @@
     say('headline', title);
     document.title = title;
     say('lede', 'Wabbi is a free iPhone app where you hatch a wabbi and keep it happy by walking. In a club, your steps add up together.');
-    say('step2-title', '2. Come back and join');
+    var BUILDINGS = {
+      'XQGYM6ZQ': '1000M',
+      '2MVJ570W': '1001 South State',
+      'EWQZ13WE': '1160 South Michigan',
+      'CNBT4AA3': '1400 Wabash',
+      'QSX70ABF': '1407 on Michigan',
+      'FQBB6020': '777 South State',
+      '6CHKZ54S': 'AMLI South Loop',
+      'Y7NHQ99M': 'Arrive Michigan',
+      'EZ5GK3MW': 'Burnham Pointe',
+      'R3BSFWNX': 'Eleven40',
+      '7QFC0BZF': 'NEMA',
+      'SMZ6AZ3H': 'One Museum Park West',
+      'DZABTANK': 'ONE333',
+      'C09JV48Q': 'Park Michigan',
+      'GN4CY3T4': 'River City',
+      '916KWPEE': 'Roosevelt Collection',
+      'FYV16CV6': 'Sentral',
+      'YA948SY9': 'Sky55',
+      'QPFEF94Z': 'The Cooper',
+      'A9TV6KSV': 'The Elle',
+      'SYYCX1TY': 'The Reed'
+    };
+    var open17 = new Date() < new Date(2027, 0, 18); // the last day to join is January 17, 2027
+    var building = open17 && BUILDINGS.hasOwnProperty(club) ? BUILDINGS[club] : '';
+    if (building) {
+      say('headline', 'Help ' + building + ' out-walk the South Loop!');
+      document.title = 'Help ' + building + ' out-walk the South Loop!';
+      say('lede', 'Every step you walk from January 1 to 31 counts for ' + building + '. It runs on Wabbi, a free iPhone app where you hatch a wabbi and keep it happy by walking.');
+    }
+    say('step2-title', building ? '2. Come back and join your neighbors' : '2. Come back and join');
     say('step2', 'Once Wabbi is on your phone, come back to this page and tap the button.');
     open('wabbi://invite?c=' + club + (name ? '&u=' + name : ''));
     say('step2-more', 'If nothing happens, tap the invite link in your message again.');
-    // The last day to join is January 17, 2027, on the visitor's clock.
-    if (new Date() < new Date(2027, 0, 18)) el('wat').hidden = false;
+    if (open17) el('wat').hidden = false;
     return;
   }
   if (!name) return;
