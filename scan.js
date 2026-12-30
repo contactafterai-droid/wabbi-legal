@@ -33,7 +33,8 @@
       note.hidden = false;
       return;
     }
-    var get = document.querySelector('a.cta[href*="apps.apple.com"]');
+    var all = [].slice.call(document.querySelectorAll('a.cta[href*="apps.apple.com"]'));
+    var get = all.filter(function (e) { return e.offsetParent; })[0] || all[0]; // /walk/ hides one button after Jan 17
     if (!get) return;
     get.insertAdjacentElement('afterend', card(get.href.replace(/([?&]ct=[^&]+)/, '$1_qr'), 'On a computer? Point your iPhone’s camera at this code to get Wabbi.'));
   });
