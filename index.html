@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   wabbiapp.com home page. One file plus /home/ (pictures and one font).
-  No cookies, no outside trackers, nothing loaded from another site. /count.js counts App Store taps, nothing about the person.
+  No cookies, no outside trackers, nothing loaded from another site. /count.js counts opens and App Store taps, nothing about the person.
   Keep the p:domain_verify line: Pinterest uses it to confirm the domain.
   The App Store links carry Apple's campaign fields (ct=home, ct=home_qr), like /go.js and /invite/.
   The January Walk-a-thon leads the pictures through Jan 17, 2027, the last day to join; the script then turns it back into the general club part.
@@ -222,6 +222,6 @@ footer a { color: var(--text); display: inline-block; padding: 10px 12px; }
   });
 })();
 </script>
-<script src="/count.js" defer></script>
+<script src="/count.js" data-view defer></script>
 </body>
 </html>
