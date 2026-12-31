@@ -63,12 +63,13 @@ input { flex: 1; min-width: 0; min-height: 58px; padding: 0 16px; border: 2px so
     <img id="pic" alt="">
     <div class="row"><button type="button" id="share">Share it</button><button type="button" class="quiet" id="save">Save it</button><button type="button" class="quiet" id="next">Change the wabbi</button></div>
     <p class="small" id="hint"></p>
-    <p class="small">This is an estimate. We count 2,250 steps as a mile, which fits a normal walking pace, over 365 days. Longer or shorter legs change it.</p>
     <div class="box get">
-      <h2 style="margin-top:0;font-size:26px">Who’s that in your picture?</h2>
-      <p>A wabbi. It’s the pet in our free app: you hatch one and keep it happy by walking.</p>
+      <h2 style="margin-top:0;font-size:26px">Want more in 2027?</h2>
+      <p>Walk 1,000 more steps a day and you’d reach about <strong id="more"></strong> miles.</p>
+      <p>The pet in your picture is a wabbi. It lives in our free app: you hatch one and keep it happy by walking.</p>
       <a class="cta" href="https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&amp;ct=year&amp;mt=8">Free on iPhone</a>
     </div>
+    <p class="small">This is an estimate. We count 2,250 steps as a mile, which fits a normal walking pace, over 365 days. Longer or shorter legs change it.</p>
   </section>
   <p class="small" style="margin-top:28px">Your number stays on this page. We don’t save it.</p>
 </main>
@@ -105,6 +106,7 @@ input { flex: 1; min-width: 0; min-height: 58px; padding: 0 16px; border: 2px so
 
   function draw() {
     var mine = ++turn, name = CAST[who], miles = steps * 365 / 2250, far = Math.round(miles).toLocaleString('en-US');
+    $('more').textContent = Math.round((steps + 1000) * 365 / 2250).toLocaleString('en-US');
     return Promise.all([load('/home/' + name + '.webp'), document.fonts.load('800 60px Inter'), document.fonts.load('700 42px Inter')]).then(function (r) {
       if (mine !== turn) return;
       var W = 1080, H = 1350, cv = document.createElement('canvas'), c = cv.getContext('2d'), art = r[0];
