@@ -219,10 +219,18 @@
       el('headline').appendChild(document.createTextNode(' the South Loop!'));
       say('lede', 'Once you join, your January steps count for ' + building + '. Wabbi is a free iPhone app with a pet you keep happy by walking.');
     }
-    say('step2-title', building ? '2. Come back and join your neighbors' : '2. Come back and join');
+    // Our open club: /walk/ and our posts already publish its name and code, and strangers arrive here, not friends.
+    var openClub = !name && club === '2S90F40B';
+    if (openClub) {
+      document.title = 'Walk with Wabbi New Year Walkers';
+      say('headline', 'Come walk with us');
+      say('lede', 'Wabbi New Year Walkers is a club anyone can join, just for fun. Wabbi is a free iPhone app where you hatch a pet and keep it happy by walking.');
+    }
+    say('step2-title', openClub ? '2. Come back and join us' : building ? '2. Come back and join your neighbors' : '2. Come back and join');
     say('step2', 'Once Wabbi is on your phone, come back to this page and tap the button.');
     open('wabbi://invite?c=' + club + (name ? '&u=' + name : ''));
-    say('step2-more', 'If nothing happens, tap the invite link in your message again.');
+    say('step2-more', openClub ? 'If nothing happens, open Wabbi once, then tap the link you came from again.' : 'If nothing happens, tap the invite link in your message again.');
+    if (openClub) say('open', 'Open the club');
     if (open17) el('wat').hidden = false;
     return;
   }
