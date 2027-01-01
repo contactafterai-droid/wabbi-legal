@@ -131,6 +131,10 @@
     <a class="cta two" id="open" hidden>Open my invite</a>
     <p class="small" id="step2-more" hidden></p>
   </section>
+  <section class="step" id="check" hidden>
+    <h2>3. Check your steps</h2>
+    <p>If Wabbi shows 0 steps after a walk, open Apple’s Health app and tap your profile picture, then Apps, then Wabbi. Turn on Steps.</p>
+  </section>
   <div class="note" id="wat" hidden><p>The January Walk-a-thon runs January 1 to 31: clubs race clubs their own size. Join your club by January 17. <a href="/walk/" style="color:inherit">How it works</a></p></div>
 </main>
 
@@ -182,6 +186,7 @@
       'https://apps.apple.com/app/apple-store/id6779349680?pt=128939910&ct=club-' + club.toLowerCase() + '&mt=8');
     var title = (name ? name + ' invited you' : "You've been invited") + ' to a club on Wabbi';
     say('headline', title);
+    el('check').hidden = false; // Some people join a club without sharing steps, and then the club gets none.
     document.title = title;
     say('lede', 'Wabbi is a free iPhone app where you hatch a wabbi and keep it happy by walking. In a club, your steps add up together.');
     var BUILDINGS = {
